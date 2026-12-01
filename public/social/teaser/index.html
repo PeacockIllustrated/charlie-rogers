@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB"><head><base href="/social/teaser/"><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step Inside teaser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6EE;--warm:#F2EBDC;--ink:#1A1916;--soft:#44423D;--mute:#6B6860;--rule:#D9D2C0;--red:#7A1F1F;--deep:#5E1414;--gold:#E6C27A;--bg:#F2EBDC;--fg:#1A1916}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--fg:#F2EBDC}}
+:root[data-theme="dark"]{--bg:#141311;--fg:#F2EBDC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"EB Garamond",Georgia,serif;min-height:100vh}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:40px;max-width:1080px;margin:0 auto;padding:32px 16px 48px;align-items:start}
+@media(max-width:760px){.page{grid-template-columns:1fr;gap:24px}}
+.rk{font-family:Jost,sans-serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.holder{position:relative;width:100%;max-width:min(520px,calc((100vh - 120px)*9/16));margin:0 auto;aspect-ratio:9/16;background:#000;overflow:hidden}
+#s{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#1A1916;font-variant-numeric:lining-nums}
+#s .w{display:inline-block}
+.abs{position:absolute}
+iframe{border:0;display:block;pointer-events:none}
+.side h1{font-size:40px;font-weight:500;line-height:1.05;margin:10px 0 14px}
+.side h1 em{color:var(--red)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .side h1 em{color:var(--gold)}}
+:root[data-theme="dark"] .side h1 em{color:var(--gold)}
+.side p{font-size:19px;line-height:1.45;margin-bottom:14px}
+.side .k{font-size:12px;color:var(--red)}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:500 14px Jost,sans-serif;padding:10px 14px;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+ol{margin:6px 0 0 20px;font-size:17px;line-height:1.45}
+ol li{margin-bottom:6px}
+.note{border-left:3px solid var(--red);padding:8px 12px;font-size:16px;margin-top:18px}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#F2EBDC;font:500 13px Jost;letter-spacing:.16em;text-transform:uppercase;background:#1A1916;z-index:50}
+#clock{font:500 13px Jost;letter-spacing:.08em;margin-top:8px;opacity:.7}
+.embed body{background:#000;min-height:0;overflow:hidden}.embed .page{display:block;padding:0;max-width:none;margin:0}.embed .side{display:none}.embed .holder{max-width:none;width:100vw;height:100vh;aspect-ratio:auto}</style></head><body><script>if(/(^|[#&])embed/.test(location.hash))document.documentElement.classList.add('embed')</script>
+<div class="page">
+ <div><div class="holder" id="holder"><div id="s"></div><div id="load">Building the street</div></div></div>
+ <div class="side"><p style="margin:0 0 18px"><a href="/social" style="font:500 14px Jost,sans-serif;color:inherit">Back to the plan</a></p>
+  <div class="k rk">Reel preview · 29 December</div>
+  <h1>Step inside,<br><em>a first look.</em></h1>
+  <p>This plays live in your browser from the Bensham Road world, so nothing has been rendered yet. Once you are happy with it, it gets turned into the 1080 x 1920 file.</p>
+  <div class="ctr"><button id="play" type="button">Pause</button><button id="again" type="button">Play from the start</button><button id="guide" type="button" aria-pressed="false">Show safe zones</button></div>
+  <div id="clock">0.0 s</div>
+  <ol>
+   <li>Charlie's painting, held still, then the frame slowly opens out.</li>
+   <li>The world opens up and we start up the road, slowly.</li>
+   <li>The camera turns to the man smoking in the shop doorway.</li>
+   <li>Then back, to look down the street, and on up the road.</li>
+   <li>A snowstorm builds and covers the screen.</li>
+   <li>It clears to the closing card: the next streets, coming soon.</li>
+  </ol>
+  <p class="note">Still needs Brian and Charlie Rogers Junior to agree before it is shared. The words on screen stay inside the Instagram and Facebook safe zones.</p>
+ </div>
+</div>
+<script>
+const S=document.getElementById('s'),holder=document.getElementById('holder');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},out=x=>1-Math.pow(1-cl(x),3),sm=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,k)=>a+(b-a)*k;
+const el=(tag,css,html,parent=S)=>{const e=document.createElement(tag);e.style.cssText=css;if(html!=null)e.innerHTML=html;parent.appendChild(e);return e};
+const words=(e,text)=>{e.innerHTML='';return text.trim().split(/\s+/).map((w,i)=>{if(i)e.appendChild(document.createTextNode(' '));const s=document.createElement('span');s.className='w';s.textContent=w;e.appendChild(s);return s})};
+const env=(t,start,len,fin=.6,fout=.5)=>Math.min(out((t-start)/fin),1-ease((t-(start+len-fout))/fout));
+const reveal=(sp,t,start,step=.07,dur=.6,rise=24)=>sp.forEach((s,i)=>{const k=out((t-start-i*step)/dur);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*rise}px)`});
+function fit(){const k=holder.clientWidth/1080;S.style.transform=`scale(${k})`}
+new ResizeObserver(fit).observe(holder);
+
+// ---------- timeline (seconds) ----------
+const OPEN0=2.6,OPEN1=5.2,STORM0=11.6,WHITE=14.6,CARD=15.2,T=21;
+const TK=[[0,0],[2.4,0],[5.6,.1],[8.4,.19],[9.4,.21],[11.4,.31],[WHITE,.41]];
+function walkT(s){for(let i=1;i<TK.length;i++){const [s0,a]=TK[i-1],[s1,b]=TK[i];if(s<=s1){const u=(s-s0)/(s1-s0);const k=i===2?ease(u)*.5+u*u*.5:i===TK.length-1?u*(2-u)*.5+u*.5:sm(u)*.4+u*.6;return lerp(a,b,k)}}return TK[TK.length-1][1]}
+function lookK(s){return s<5.6?0:s<8.4?ease((s-5.6)/2.8):s<9.4?1:ease(1-(s-9.4)/1.6)}
+const MAN=[-5.1,-.35,-5.06];
+
+// ---------- the world, in a fixed landscape window we scale and crop ----------
+const FW=1431,FH=960; // the world renders at this size; we scale it up
+const F0={x:90,y:580,w:840}; F0.pw=F0.w-96; F0.ph=Math.round(F0.pw*FH/FW); F0.h=F0.ph+96;
+const box=el('div','position:absolute;overflow:hidden;background:#F2EBDC');
+const pic=el('div','position:absolute;overflow:hidden;background:#1A1916',null,box);
+const fr=el('iframe',`position:absolute;left:0;top:0;width:${FW}px;height:${FH}px;transform-origin:0 0`,null,pic);
+const veil=el('div','position:absolute;inset:0;background:#EDEFF3;opacity:0;pointer-events:none',null,pic);
+const topg=el('div','position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,rgba(26,25,22,.8),rgba(26,25,22,0));opacity:0');
+const botg=el('div','position:absolute;left:0;right:0;top:980px;height:940px;background:linear-gradient(180deg,rgba(26,25,22,0),rgba(26,25,22,.85) 55%);opacity:0');
+// opening words
+const head=el('div','position:absolute;left:90px;right:150px;top:300px;color:#F2EBDC');
+el('div','font-size:30px;color:#E6C27A;margin-bottom:24px','<span class="rk">Bensham Road, 1970</span>',head);
+const hh=el('div','font-size:74px;line-height:1.06;font-weight:500','',head);const hsp=words(hh,'What if you could walk into the painting?');
+const cap=el('div',`position:absolute;left:90px;right:150px;top:${F0.y+F0.h+34}px;color:#ABA596;font-family:Jost;font-size:26px;letter-spacing:.06em`,'Watercolour and ink · © Charles Rogers Junior');
+// while walking
+const tag=el('div','position:absolute;left:90px;right:150px;top:300px;color:#F2EBDC;opacity:0');
+el('div','font-size:30px;color:#E6C27A;margin-bottom:16px','<span class="rk">Step inside · Bensham Road</span>',tag);
+el('div','font-family:Jost;font-size:26px;letter-spacing:.06em;color:#D9D2C0','Imagined in 3D from Charlie’s painting',tag);
+const subs=[[5.9,3.2,'The man in the doorway, still having his smoke.'],[10.4,2.4,'And the road ahead, all the way up.']].map(([s,l,tx])=>{const d=el('div','position:absolute;left:90px;right:150px;bottom:440px;color:#F2EBDC;font-size:74px;line-height:1.06;font-weight:500');return {s,l,sp:words(d,tx),d}});
+// the storm: a canvas of flakes over everything
+const cv=el('canvas','position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none');cv.width=540;cv.height=960;const cx=cv.getContext('2d');
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const FL=Array.from({length:1400},()=>({x:rnd(),y:rnd(),z:.3+rnd()*.7,p:rnd()*6.28,on:rnd()}));
+function storm(t){const k=cl((t-STORM0)/(WHITE-STORM0)),c=t>CARD?Math.max(0,.22-(t-CARD)*.02):0;const n=Math.max(k*k,c);cx.clearRect(0,0,540,960);if(n<=0)return;
+ const wind=lerp(.15,1.8,k);cx.fillStyle='#FFFFFF';cx.shadowColor='rgba(255,255,255,.9)';cx.shadowBlur=3;
+ for(const f of FL){if(f.on>n)continue;const sp=(.06+.22*f.z)*(1+3*k);const y=((f.y+t*sp)%1)*1040-40;const x=((f.x+t*sp*wind*.5+.04*Math.sin(t*1.3+f.p))%1+1)%1*600-30;
+  const r=(.5+f.z*f.z*(1.4+3.2*k));cx.globalAlpha=(.35+.55*f.z)*(f.z>.93&&k>.2?.5:1);
+  if(k>.35){cx.save();cx.translate(x,y);cx.rotate(-Math.atan(wind*.5));cx.beginPath();cx.ellipse(0,0,r,r*(1+k*1.1),0,0,6.28);cx.fill();cx.restore()}else{cx.beginPath();cx.arc(x,y,r,0,6.28);cx.fill()}}
+ cx.globalAlpha=1;cx.shadowBlur=0;
+ const g=cx.createLinearGradient(0,0,0,960);g.addColorStop(0,`rgba(237,239,243,${.55*k*k})`);g.addColorStop(1,`rgba(237,239,243,${.25*k})`);cx.fillStyle=g;cx.fillRect(0,0,540,960)}
+// closing card, which the white clears to
+const card=el('div','position:absolute;inset:0;background:#FAF6EE;color:#1A1916;opacity:0;pointer-events:none');
+const ci=el('img','position:absolute;left:90px;top:300px;width:170px;height:170px',null,card);ci.src='emblem.svg';
+const ck=el('div','position:absolute;left:90px;top:530px;font-size:30px;color:#7A1F1F','<span class="rk">Step inside · coming soon</span>',card);
+const ch=el('div','position:absolute;left:90px;right:150px;top:590px;font-size:120px;font-weight:500;line-height:1','',card);const csp=words(ch,'Step inside.');
+const cs=el('div','position:absolute;left:90px;right:150px;top:740px;font-size:52px;font-style:italic;color:#7A1F1F;line-height:1.15','Charlie’s Tyneside, as he painted it.',card);
+const lst=el('div','position:absolute;left:90px;right:150px;top:900px',null,card);
+el('div','font-size:26px;color:#6B6860;margin-bottom:18px','<span class="rk">The next streets</span>',lst);
+const rows=['Third Street back lane','Cotfield Street','The Central Bar','High Street'].map((n,i)=>el('div','display:flex;align-items:baseline;gap:28px;border-top:2px solid #D9D2C0;padding:22px 0 24px;font-size:54px;font-style:italic',`<span style="font-family:Jost;font-style:normal;font-size:24px;letter-spacing:.14em;color:#7A1F1F;min-width:52px">0${i+2}</span>${n}`,lst));
+const cu=el('div','position:absolute;left:90px;right:150px;top:1440px;font-size:34px;color:#1A1916','<span class="rk">charlierogers.art</span>',card);
+const prog=el('div','position:absolute;left:0;top:0;height:6px;width:0;background:#E6C27A');
+// safe zone guide
+const G=el('div','position:absolute;inset:0;z-index:90;display:none;pointer-events:none');
+[['left:0;right:0;top:0;height:270px'],['left:0;right:0;bottom:0;height:400px'],['right:0;width:140px;top:270px;bottom:400px']].forEach(([c])=>el('div','position:absolute;background:rgba(220,0,80,.28);'+c,null,G));
+el('div','position:absolute;left:0;right:0;top:285px;height:1350px;outline:4px dashed rgba(0,160,255,.9);outline-offset:-4px',null,G);
+
+// ---------- drive the camera ----------
+let W=null,off={y:0,x:0};
+function aim(wt,k,secs){const c=W.__camera;const dx=MAN[0]-c.position.x,dy=MAN[1]-c.position.y,dz=MAN[2]-c.position.z;
+ const ty=Math.atan2(-dx,-dz),tx=Math.atan2(dy,Math.hypot(dx,dz));let d=ty-off.y;d=Math.atan2(Math.sin(d),Math.cos(d));
+ const py=d*k-.34*sm((secs-9.8)/2.6),px=(tx-off.x)*k;W.__setT(wt,py,px);return [py,px]}
+let lastP=[0,0];
+function readOff(){if(!W||!W.__camera)return;const c=W.__camera;off={y:c.rotation.y-lastP[0],x:c.rotation.x-lastP[1]}}
+
+function render(t){
+ // the frame, opening out
+ const k=ease((t-OPEN0)/(OPEN1-OPEN0)),push=1+.035*sm(t/OPEN0);
+ const x=F0.x*(1-k),y=F0.y*(1-k),w=lerp(F0.w,1080,k),h=lerp(F0.h,1920,k),m=48*(1-k);
+ Object.assign(box.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',outline:`${14*(1-k)}px solid #0F0E0C`,outlineOffset:`-${14*(1-k)}px`});
+ const pw=w-2*m,ph=h-2*m;Object.assign(pic.style,{left:m+'px',top:m+'px',width:pw+'px',height:ph+'px'});
+ const sc=Math.max(pw/FW,ph/FH)*push,iw=FW*sc,ih=FH*sc,fx=.5+.06*k;fr.style.transform=`translate(${(pw-iw)*fx}px,${(ph-ih)/2}px) scale(${sc})`;
+ head.style.opacity=env(t,.3,OPEN0+.3,.8,.6);reveal(hsp,t,.5,.08,.7,22);cap.style.opacity=Math.min(out((t-.8)/.8),1-ease((t-OPEN0)/.5));
+ const walking=cl((t-OPEN1+.4)/.7)*(1-ease((t-STORM0)/1));topg.style.opacity=walking;botg.style.opacity=walking;tag.style.opacity=walking;
+ subs.forEach(s=>{s.d.style.opacity=env(t,s.s,s.l,.5,.5);reveal(s.sp,t,s.s+.1)});
+ prog.style.width=1080*cl(t/WHITE)+'px';prog.style.opacity=1-cl((t-WHITE)/.4);
+ // storm: whiten the street, then the card
+ const wk=cl((t-STORM0-1)/(WHITE-STORM0-1));veil.style.opacity=wk*wk;storm(t);
+ const c=ease((t-WHITE)/(CARD-WHITE+.4));card.style.opacity=c;
+ reveal(csp,t,CARD,.1,.7,22);cs.style.opacity=out((t-CARD-.5)/.7);ci.style.opacity=out((t-CARD-.1)/.7);ck.style.opacity=out((t-CARD)/.6);
+ rows.forEach((r,i)=>{const q=out((t-CARD-1.1-i*.3)/.6);r.style.opacity=q;r.style.transform=`translateX(${(1-q)*-30}px)`});
+ lst.firstChild.style.opacity=out((t-CARD-1)/.6);cu.style.opacity=out((t-CARD-2.6)/.7);
+ if(W&&W.__setT&&t<WHITE+.6){lastP=aim(walkT(t),lookK(t)*.9,t)}
+ document.getElementById('clock').textContent=t.toFixed(1)+' s';
+}
+
+// ---------- playback ----------
+let t=0,playing=false,prev=0;
+function loop(now){requestAnimationFrame(loop);readOff();const dt=Math.min(.05,(now-prev)/1000);prev=now;if(playing){t+=dt;if(t>T)t=0}render(t)}
+const playB=document.getElementById('play');
+playB.onclick=()=>{playing=!playing;playB.textContent=playing?'Pause':'Play'};
+document.getElementById('again').onclick=()=>{t=0;off={y:0,x:0};playing=true;playB.textContent='Pause'};
+const gB=document.getElementById('guide');gB.onclick=()=>{const on=gB.getAttribute('aria-pressed')!=='true';gB.setAttribute('aria-pressed',on);G.style.display=on?'block':'none'};
+fr.addEventListener('load',()=>{W=fr.contentWindow;const ready=()=>{const L=W.document.getElementById('loading');return typeof W.__setT==='function'&&L&&L.style.display==='none'};
+ const wait=setInterval(()=>{if(ready()){clearInterval(wait);W.__setT(0,0,0);setTimeout(()=>{document.getElementById('load').style.display='none';t=0;playing=true;playB.textContent='Pause'},2500)}},200)});
+fr.src='world.html';
+fit();requestAnimationFrame(loop);
+</script>
+</body></html>
