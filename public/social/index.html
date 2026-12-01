@@ -115,7 +115,7 @@ p{text-wrap:pretty}
 /* frames and the motion previews, all sized in container units */
 .frame{position:relative;width:100%;overflow:hidden;background:#1A1916;container-type:inline-size}
 .r916{aspect-ratio:9/16}
-.live{position:absolute;inset:0;display:block;background:#1A1916}.live img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .6s}.live iframe.on{opacity:1}
+.live{position:absolute;inset:0;display:block;background:#1A1916}.live img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .6s}.live iframe.on{opacity:1}.lplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;background:rgba(26,25,22,.8);color:#F2EBDC;border:1px solid rgba(242,235,220,.55);font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:opacity .3s}.lplay i{width:0;height:0;border-left:13px solid #E6C27A;border-top:8px solid transparent;border-bottom:8px solid transparent}.lplay:hover{background:rgba(94,20,20,.9)}.lplay:focus-visible{outline:2px solid #E6C27A;outline-offset:2px}.live[data-st=loading] .lplay{pointer-events:none}.live[data-st=loading] .lplay i{display:none}.live[data-st=on] .lplay{opacity:0;pointer-events:none}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .style{font:500 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text);border:1px solid var(--line);padding:3px 9px}.r45{aspect-ratio:4/5}
 .mg{position:absolute;inset:0;color:var(--ink);font-family:"EB Garamond",serif}
@@ -530,7 +530,7 @@ const LIVE={p1:['Gallery set',GAL+' Back Cotfield Street gets three close-ups, t
  p7:['Gallery set',GAL+' Two of the prints, Bigg Market and The Men on the Seats, with the sizes and prices told across the close-ups.',LB+'gallery/index.html#set=prints&embed=1','p7-gallery.jpg'],
  p10:['Gallery set',GAL+' Cotfield Street with three close-ups, then Bensham Road on the end wall.',LB+'gallery/index.html#set=began&embed=1','p10-gallery.jpg'],
  p14:['Step inside','Charlie\'s painting opens out into the 3D street; the camera turns to the man in the doorway, looks up the road, and a snowstorm clears to the next streets.',LB+'teaser/index.html#embed=1','p14-live.jpg']};
-P.forEach(p=>{const v=LIVE[p.id];if(!v)return;p.mg=`<div class="live" data-src="${v[2]}"><img src="/social/preview/${v[3]}" alt=""></div>`;p.fmt=p.fmt.replace(/about ([0-9]+) s/,'about $1 s, '+v[0].toLowerCase()+' style');p.uses.unshift(['Style: '+v[0],v[1]+' It plays live from the 3D set, right here in the preview. Before it is posted it will be rendered to a 1080 x 1920 video, so any slowness or stutter you see here on a slower device will not be in the post.']);});
+P.forEach(p=>{const v=LIVE[p.id];if(!v)return;p.mg=`<div class="live" data-src="${v[2]}"><img src="/social/preview/${v[3]}" alt=""><button type="button" class="lplay" aria-label="Play this reel"><i></i><span>Play reel</span></button></div>`;p.fmt=p.fmt.replace(/about ([0-9]+) s/,'about $1 s, '+v[0].toLowerCase()+' style');p.uses.unshift(['Style: '+v[0],v[1]+' It plays live from the 3D set, right here in the preview. Before it is posted it will be rendered to a 1080 x 1920 video, so any slowness or stutter you see here on a slower device will not be in the post.']);});
 P.forEach(p=>{const v=VID[p.id];if(!v)return;p.mg=`<video src="/social/preview/${p.id}.mp4" muted loop playsinline autoplay preload="metadata"></video>`;p.fmt=p.fmt.replace(/about [0-9]+ s/,'rendered, '+v[0].toLowerCase()+' style');p.uses.unshift(['Style: '+v[0],v[1]+' Full size 1080 x 1920 file in the project folder, silent, ready for music from the platform\'s library.'])});
 const TL={reel:'Painting reel',feed:'Story and paintings',shop:'Shop and gallery',story:'Story'};
 const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
@@ -659,10 +659,12 @@ function fbHTML(id,label){return `<div class="fb" data-p="${id}"><div class="fbh
 
 // Live reels: each phone plays its reel from the 3D set while it is on screen.
 // At most two run at once; one that scrolls away is stopped.
-{const MAX=2,on=[];const stop=d=>{const f=d.querySelector('iframe');if(f)f.remove();const k=on.indexOf(d);if(k>=0)on.splice(k,1)};
- const start=d=>{if(d.querySelector('iframe'))return;while(on.length>=MAX)stop(on[0]);const f=document.createElement('iframe');f.src=d.dataset.src;f.title='Reel preview';f.tabIndex=-1;f.setAttribute('aria-hidden','true');d.appendChild(f);on.push(d);
-  const iv=setInterval(()=>{if(!f.isConnected){clearInterval(iv);return}try{const L=f.contentDocument&&f.contentDocument.getElementById('load');if(L&&L.style.display==='none'){f.classList.add('on');clearInterval(iv)}}catch(_){f.classList.add('on');clearInterval(iv)}},300)};
+{const MAX=2,on=[];const st=(d,v)=>{d.dataset.st=v;const t=d.querySelector('.lplay span');if(t)t.textContent=v==='loading'?'Loading the reel':'Play reel'};
+ const stop=d=>{const f=d.querySelector('iframe');if(f)f.remove();st(d,'idle');const k=on.indexOf(d);if(k>=0)on.splice(k,1)};
+ const start=d=>{if(d.querySelector('iframe'))return;while(on.length>=MAX)stop(on[0]);const f=document.createElement('iframe');f.src=d.dataset.src;f.title='Reel preview';f.tabIndex=-1;f.setAttribute('aria-hidden','true');d.appendChild(f);on.push(d);st(d,'loading');
+  const iv=setInterval(()=>{if(!f.isConnected){clearInterval(iv);return}try{const L=f.contentDocument&&f.contentDocument.getElementById('load');if(L&&L.style.display==='none'){f.classList.add('on');st(d,'on');clearInterval(iv)}}catch(_){f.classList.add('on');st(d,'on');clearInterval(iv)}},300)};
  const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting&&e.intersectionRatio>=.6?start(e.target):stop(e.target)}),{threshold:[0,.6]});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lplay');if(!b)return;e.preventDefault();e.stopPropagation();const d=b.closest('.live');if(d&&!d.querySelector('iframe'))start(d)},true);
  const scan=()=>document.querySelectorAll('.live:not([data-io])').forEach(d=>{d.dataset.io=1;io.observe(d)});scan();setInterval(scan,1000);}
 </script>
 </body></html>
