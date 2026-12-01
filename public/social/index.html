@@ -115,7 +115,7 @@ p{text-wrap:pretty}
 /* frames and the motion previews, all sized in container units */
 .frame{position:relative;width:100%;overflow:hidden;background:#1A1916;container-type:inline-size}
 .r916{aspect-ratio:9/16}
-.live{position:absolute;inset:0;display:block;color:inherit;text-decoration:none}.live img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.live span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#FAF6EE;color:#1A1916;padding:10px 14px;border:1px solid #1A1916}.live:hover span{background:#7A1F1F;color:#FAF6EE;border-color:#7A1F1F}
+.live{position:absolute;inset:0;display:block;background:#1A1916}.live img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .6s}.live iframe.on{opacity:1}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .style{font:500 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text);border:1px solid var(--line);padding:3px 9px}.r45{aspect-ratio:4/5}
 .mg{position:absolute;inset:0;color:var(--ink);font-family:"EB Garamond",serif}
@@ -227,7 +227,7 @@ h2.sec{font-size:clamp(34px,4.6vw,56px);line-height:1.02;margin:12px 0 12px}
 .type{font:500 11.5px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--tc);color:#FAF6EE;padding:5px 10px}
 .t-shop .type,.t-story .type{color:#1A1916}
 .when{font:500 14px Jost,sans-serif;color:var(--muted)}
-.flag{font:500 12px Jost,sans-serif;color:var(--accent);border:1px dashed var(--accent);padding:3px 9px}
+.rend{border-color:var(--accent);color:var(--accent)}.flag{font:500 12px Jost,sans-serif;color:var(--accent);border:1px dashed var(--accent);padding:3px 9px}
 .post h4{font-size:34px;line-height:1.05;margin:6px 0 14px}
 .slots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .slot{border:1px solid var(--line);padding:5px 10px;font:400 13px Jost,sans-serif;background:var(--bg)}
@@ -523,13 +523,14 @@ const TBC=[
  ['Sharing Step Inside','The 29 December reel shows the walkable Bensham Road street, imagined in 3D from Charlie\'s painting, and says more streets are coming. It needs Brian and Charlie Rogers Junior to agree before it goes out. If they would rather wait, the post can be dropped and the week still works.']
 ];
 const VID={};
+const LB='/social/';   // where the live reel pages sit, relative to this page
 const GAL='An empty gallery built in 3D with his paintings on the walls. Each painting is lit on its own with its label, then the camera comes in for two or three close-ups, each from a different direction, with the story in short lines across the bottom.';
-const LIVE={p1:['Gallery set',GAL+' Back Cotfield Street gets three close-ups, then Bensham Road on the end wall.','/social/gallery#set=raced','p1-gallery.jpg'],
- p4:['Gallery set',GAL+' Three snow scenes, two close-ups each, ending on the cards and the shop.','/social/gallery#set=snow','p4-gallery.jpg'],
- p7:['Gallery set',GAL+' Two of the prints, Bigg Market and The Men on the Seats, with the sizes and prices told across the close-ups.','/social/gallery#set=prints','p7-gallery.jpg'],
- p10:['Gallery set',GAL+' Cotfield Street with three close-ups, then Bensham Road on the end wall.','/social/gallery#set=began','p10-gallery.jpg'],
- p14:['Step inside','Charlie\'s painting opens out into the 3D street; the camera turns to the man in the doorway, looks up the road, and a snowstorm clears to the next streets.','/social/teaser','p14-live.jpg']};
-P.forEach(p=>{const v=LIVE[p.id];if(!v)return;p.mg=`<a class="live" href="${v[2]}" target="_blank" rel="noopener"><img src="/social/preview/${v[3]}" alt=""><span>Play the live preview</span></a>`;p.fmt=p.fmt.replace(/about ([0-9]+) s/,'about $1 s, '+v[0].toLowerCase()+' style');p.uses.unshift(['Style: '+v[0],v[1]+' It plays live from the 3D set, so nothing is rendered until the reel is approved.']);});
+const LIVE={p1:['Gallery set',GAL+' Back Cotfield Street gets three close-ups, then Bensham Road on the end wall.',LB+'gallery/index.html#set=raced&embed=1','p1-gallery.jpg'],
+ p4:['Gallery set',GAL+' Three snow scenes, two close-ups each, ending on the cards and the shop.',LB+'gallery/index.html#set=snow&embed=1','p4-gallery.jpg'],
+ p7:['Gallery set',GAL+' Two of the prints, Bigg Market and The Men on the Seats, with the sizes and prices told across the close-ups.',LB+'gallery/index.html#set=prints&embed=1','p7-gallery.jpg'],
+ p10:['Gallery set',GAL+' Cotfield Street with three close-ups, then Bensham Road on the end wall.',LB+'gallery/index.html#set=began&embed=1','p10-gallery.jpg'],
+ p14:['Step inside','Charlie\'s painting opens out into the 3D street; the camera turns to the man in the doorway, looks up the road, and a snowstorm clears to the next streets.',LB+'teaser/index.html#embed=1','p14-live.jpg']};
+P.forEach(p=>{const v=LIVE[p.id];if(!v)return;p.mg=`<div class="live" data-src="${v[2]}"><img src="/social/preview/${v[3]}" alt=""></div>`;p.fmt=p.fmt.replace(/about ([0-9]+) s/,'about $1 s, '+v[0].toLowerCase()+' style');p.uses.unshift(['Style: '+v[0],v[1]+' It plays live from the 3D set, right here in the preview. Before it is posted it will be rendered to a 1080 x 1920 video, so any slowness or stutter you see here on a slower device will not be in the post.']);});
 P.forEach(p=>{const v=VID[p.id];if(!v)return;p.mg=`<video src="/social/preview/${p.id}.mp4" muted loop playsinline autoplay preload="metadata"></video>`;p.fmt=p.fmt.replace(/about [0-9]+ s/,'rendered, '+v[0].toLowerCase()+' style');p.uses.unshift(['Style: '+v[0],v[1]+' Full size 1080 x 1920 file in the project folder, silent, ready for music from the platform\'s library.'])});
 const TL={reel:'Painting reel',feed:'Story and paintings',shop:'Shop and gallery',story:'Story'};
 const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
@@ -543,7 +544,7 @@ function postHTML(p){const inner=p.mg;let m;
  else if(p.type==='story')m=`<div class="frame r916">${inner}<div class="ig st"><div class="bars"><b class="on"></b><b></b></div><div class="hd"><b class="av"></b>${HANDLE} <em>2h</em>${ic('x')}</div><div class="rp"><span>Send message</span>${ic('heart')}${ic('send')}</div></div></div>`;
  else m=`<div class="frame r916">${inner}<div class="ig" style="--igb:6cqw"><div class="top"><span>Reels</span>${ic('cam')}</div><div class="rail">${ic('heart')}${ic('chat')}${ic('send')}${ic('dots')}</div><div class="who"><div class="u"><b class="av"></b>${HANDLE}<span class="f">Follow</span></div><p>${cap1(p)}</p></div></div></div>`;
  return `<article class="post t-${p.type}" id="${p.id}"><div class="media">${m}<div class="fmt">${p.fmt}</div></div>
- <div><div class="meta"><span class="type">${TL[p.type]}</span><span class="when">${fmtD(p.date)}</span>${VID[p.id]?`<span class="style">${VID[p.id][0]} style</span>`:''}${(p.flags||[]).map(f=>`<span class="flag">To confirm: ${f}</span>`).join('')}</div>
+ <div><div class="meta"><span class="type">${TL[p.type]}</span><span class="when">${fmtD(p.date)}</span>${VID[p.id]?`<span class="style">${VID[p.id][0]} style</span>`:''}${LIVE[p.id]?`<span class="style rend">Live preview · rendered to video before posting</span>`:''}${(p.flags||[]).map(f=>`<span class="flag">To confirm: ${f}</span>`).join('')}</div>
  <h4>${p.title}</h4><div class="slots">${p.slots.map(s=>`<span class="slot">${s[0]} <b>${s[1]}</b></span>`).join('')}</div>
  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-k="fb">Facebook</button><button class="tab" role="tab" aria-selected="false" data-k="ig">Instagram${p.type==='reel'?' and TikTok':''}</button></div>
  <div class="cap"><button class="copy" type="button">Copy</button><span class="txt"></span></div>
@@ -655,5 +656,13 @@ function fbHTML(id,label){return `<div class="fb" data-p="${id}"><div class="fbh
   db.collection('feedback').onSnapshot(snap=>{all={};mine={};snap.docs.forEach(d=>{const r=d.data()||{};all[d.id]=r;if(r.by===me)mine[r.post]=r});fillMine();summary();renderLists()},()=>{boxes().forEach(b=>b.querySelector('.fbs').textContent='Feedback is offline just now')});
  })();
 })();
+
+// Live reels: each phone plays its reel from the 3D set while it is on screen.
+// At most two run at once; one that scrolls away is stopped.
+{const MAX=2,on=[];const stop=d=>{const f=d.querySelector('iframe');if(f)f.remove();const k=on.indexOf(d);if(k>=0)on.splice(k,1)};
+ const start=d=>{if(d.querySelector('iframe'))return;while(on.length>=MAX)stop(on[0]);const f=document.createElement('iframe');f.src=d.dataset.src;f.title='Reel preview';f.tabIndex=-1;f.setAttribute('aria-hidden','true');d.appendChild(f);on.push(d);
+  const iv=setInterval(()=>{if(!f.isConnected){clearInterval(iv);return}try{const L=f.contentDocument&&f.contentDocument.getElementById('load');if(L&&L.style.display==='none'){f.classList.add('on');clearInterval(iv)}}catch(_){f.classList.add('on');clearInterval(iv)}},300)};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting&&e.intersectionRatio>=.6?start(e.target):stop(e.target)}),{threshold:[0,.6]});
+ const scan=()=>document.querySelectorAll('.live:not([data-io])').forEach(d=>{d.dataset.io=1;io.observe(d)});scan();setInterval(scan,1000);}
 </script>
 </body></html>
