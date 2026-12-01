@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en-GB"><head><base href="/social/gallery/"><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery reel set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6EE;--warm:#F2EBDC;--ink:#1A1916;--red:#7A1F1F;--deep:#5E1414;--gold:#E6C27A;--bg:#F2EBDC;--fg:#1A1916;--acc:#7A1F1F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--fg:#F2EBDC;--acc:#E6C27A}}
+:root[data-theme="dark"]{--bg:#141311;--fg:#F2EBDC;--acc:#E6C27A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:"EB Garamond",Georgia,serif;min-height:100vh}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:40px;max-width:1080px;margin:0 auto;padding:32px 16px 48px;align-items:start}
+@media(max-width:760px){.page{grid-template-columns:1fr;gap:24px}}
+.rk{font-family:Jost,sans-serif;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.holder{position:relative;width:100%;max-width:min(520px,calc((100vh - 120px)*9/16));margin:0 auto;aspect-ratio:9/16;background:#000;overflow:hidden}
+.holder canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#s{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;pointer-events:none;font-variant-numeric:lining-nums}
+#s .w{display:inline-block}
+.side h1{font-size:40px;font-weight:500;line-height:1.05;margin:10px 0 14px}
+.side h1 em{color:var(--acc)}
+.side p{font-size:19px;line-height:1.45;margin-bottom:14px}
+.side .k{font-size:12px;color:var(--acc)}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:500 14px Jost,sans-serif;padding:10px 14px;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+ol{margin:6px 0 0 20px;font-size:17px;line-height:1.45}
+ol li{margin-bottom:6px}
+.note{border-left:3px solid var(--acc);padding:8px 12px;font-size:16px;margin-top:18px}
+#clock{font:500 13px Jost;letter-spacing:.08em;margin-top:8px;opacity:.7}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#F2EBDC;font:500 13px Jost;letter-spacing:.16em;text-transform:uppercase;background:#1A1916;z-index:5}
+</style></head><body>
+<div class="page">
+ <div><div class="holder" id="holder"><canvas id="c"></canvas><div id="s"></div><div id="load">Hanging the pictures</div></div></div>
+ <div class="side"><p style="margin:0 0 18px"><a href="/social" style="font:500 14px Jost,sans-serif;color:inherit">Back to the plan</a></p>
+  <div class="k rk">Reel set · test</div>
+  <h1>The gallery,<br><em>a room for his pictures.</em></h1>
+  <p>A quiet, empty gallery built in 3D, with Charlie's paintings hung on the walls. Each painting is lit on its own with its label on screen, then the camera comes in for two or three close-ups, each from a different direction, with the story told in short lines.</p>
+  <p>Each month a new reel can visit different paintings in the same room, so the set becomes a recognisable series. Nothing has been rendered; this plays live.</p>
+  <div class="ctr" id="sets"></div>
+  <div class="ctr"><button id="play" type="button">Pause</button><button id="again" type="button">Play from the start</button><button id="guide" type="button" aria-pressed="false">Show safe zones</button></div>
+  <div id="clock">0.0 s</div>
+  <ol id="steps"></ol>
+  <p>Shot like architecture: the camera stays level, moves slowly in straight lines, and cuts between views with soft dissolves. The floor is matt, with soft shadows where it meets the walls and beneath each frame.</p>
+  <p class="note">The room is imagined; the paintings are Charlie's, at web size. Fine for reels; a print-quality scan would sharpen the close-ups.</p>
+ </div>
+</div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const holder=document.getElementById('holder'),cv=document.getElementById('c'),S=document.getElementById('s');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},out=x=>1-Math.pow(1-cl(x),3),sm=x=>{x=cl(x);return x*x*(3-2*x)},lerp=(a,b,k)=>a+(b-a)*k;
+
+// ---------------- the room ----------------
+const RW=7.2, RL=26, RH=4.4;         // width, length, height (m)
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NoToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#1c1915');
+const camera=new THREE.PerspectiveCamera(52,9/16,.15,60);
+const tl=new THREE.TextureLoader();
+const loadTex=u=>new Promise(r=>tl.load(u,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;r(t)}));
+
+// paintings: file, title, line, wall, position along the room, width (m)
+// ---------------- what this reel shows, from the link ----------------
+const PRESETS={
+ shop:{name:'Take one home',tour:'street-meeting-snow,monument-snow'},
+ raced:{name:'He raced the bulldozers, 1 Dec',opening:'crane',tour:'back-cotfield',closes:3,kick:'Gateshead, 1964',open:'A footballer hurts his knee in a cup tie.',
+  lines:[['Signed off for a week','he sat at his aunt’s window on Bensham Road,'],['Five or six mornings','and painted the back lane opposite.'],['Soon after','Cotfield Street was demolished.'],['Charlie Rogers','“I feel I have spent much of my career being pursued by bulldozers.”']],
+  card:'He raced the bulldozers.',sub:'Charlie Rogers, 1930 to 2020. His paintings, his story and his places.',cta:'charlierogers.art'},
+ snow:{name:'Snow on Tyneside, 8 Dec',opening:'truck',tour:'street-meeting-snow,monument-snow,st-cuthberts-snow',kick:'Snow on Tyneside',open:'Snow on Tyneside, as Charlie painted it.',
+  lines:[['In blue, grey, lilac','and yellow ochre.'],['A brass band','and a crowd in caps, Gateshead.'],['Grey’s Monument','in snow, the curve of Grey Street behind.'],['Small figures','crossing the square.'],['St Cuthbert’s','a spire across a snowy road.'],['Under a clear','blue sky.'],['All four','are Christmas cards this year.']],
+  card:'Send one this Christmas.',sub:'Five Charlie Rogers Christmas cards, £10 the pack.'},
+ prints:{name:'The prints, 14 Dec',opening:'corner',tour:'bigg-market,men-on-seats',kick:'The Charlie Rogers Collection',open:'Giclée prints of Charlie’s paintings.',
+  lines:[['One size','40.6 x 50.8 cm, 16 x 20 inches.'],['A standard print','£45.'],['Or a limited edition of 50','mounted, with a certificate, £120.'],['Every print','embossed with the Charlie Rogers blind stamp.'],['Delivered free','from charlierogers.art/shop.']],
+  card:'A print for Christmas.',sub:'Standard £45, or a limited edition of 50 at £120. Delivered free.',cta:'charlierogers.art/shop'},
+ began:{name:'Where it all began, 22 Dec',opening:'side',tour:'cotfield',closes:3,kick:'Bensham, Gateshead',open:'Where it all began.',
+  lines:[['Cotfield Street','Taits corner shop, and the terrace running uphill.'],['On Bensham Road','his Aunt Violet lived at number 262.'],['From her window','he painted his first picture, in 1964.'],['Around 1,000 paintings','followed, across 56 years.']],
+  card:'Thank you for following along.',sub:'Bensham, Gateshead, where he painted his first picture in 1964.',cta:'charlierogers.art'},
+};
+const Q0=new URLSearchParams(location.hash.slice(1));const PS=PRESETS[Q0.get('set')||'shop']||PRESETS.shop;
+const Q=new Map(Object.entries(PS));Q0.forEach((v,k)=>Q.set(k,v));
+const CFG={tour:(Q.get('tour')||'street-meeting-snow,monument-snow').split(',').filter(Boolean),
+ open:Q.get('open')||'Charlie\u2019s Tyneside, on the walls.',kick:Q.get('kick')||'The gallery',
+ card:Q.get('card')||'Take one home.',sub:Q.get('sub')||'Limited edition prints, Christmas cards and the book.',
+ cta:Q.get('cta')||'charlierogers.art/shop',closes:+(Q.get('closes')||2),opening:Q.get('opening')||'axis',lines:Array.isArray(Q.get('lines'))?Q.get('lines'):[]};
+const ART=[
+ ['back-cotfield','Back Cotfield Street','Pen and wash, 1964','L',-4.6,.62],
+ ['street-meeting-snow','Street Meeting with Snow','Watercolour, 1972','L',-8.6,1.05],
+ ['pop','Pop','Watercolour, 1967','L',-12.6,.9],
+ ['bigg-market','Bigg Market, Newcastle-on-Tyne','Watercolour, 1975','L',-16.6,1.0],
+ ['men-on-seats','The Men on the Seats','Oil, 1973','L',-20.4,.95],
+ ['cotfield','Cotfield Street, Bensham','Watercolour','R',-6.2,1.0],
+ ['monument-snow','The Monument with Snow','Watercolour, 1996','R',-11.0,1.05],
+ ['st-cuthberts-snow','St Cuthbert’s Church, Gateshead-on-Tyne','Oil on board, 1982','R',-15.4,.95],
+ ['saltwell-towers','Saltwell Towers','Watercolour, 2017','R',-19.6,.95],
+ ['bensham-road','Bensham Road, Gateshead','Watercolour, 1970','E',0,1.75],
+];
+const N=ART.length;
+// lighting state the shaders read: one pool of light per painting
+const U={pools:{value:Array.from({length:N},()=>new THREE.Vector4())},poolI:{value:new Float32Array(N)},room:{value:1},time:{value:0}};
+const CENTRE_Y=1.62;
+
+const wallVert=`varying vec3 vW;varying vec3 vN;varying vec2 vUv;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`;
+const lightGLSL=`
+uniform vec4 pools[${N}];uniform float poolI[${N}];uniform float room;
+// light on a point of wall/floor: an even laylight from the glass ceiling, plus a warm pool on each picture
+vec3 light(vec3 p,vec3 n){
+ float sky=.9+.1*smoothstep(1.2,${RH.toFixed(1)},p.y);
+ vec3 L=vec3(sky*room);
+ bool wall=abs(n.y)<.5;
+ for(int i=0;i<${N};i++){vec4 P=pools[i];vec3 d=p-P.xyz;
+  if(wall){float along=abs(n.x)>.5?d.z:d.x;float side=dot(d,n);
+   float r=length(vec2(along,(d.y-.15)*.7))/P.w;L+=poolI[i]*exp(-r*r*2.0)*.30*vec3(1.,.92,.78)*step(abs(side),.2);}
+  else{L+=poolI[i]*exp(-dot(d.xz,d.xz)*.35)*.12*vec3(1.,.93,.8);}}
+ return L;}`;
+
+function wallMat(col,grain=.035){return new THREE.ShaderMaterial({uniforms:{...U,col:{value:new THREE.Color(col)},grain:{value:grain}},vertexShader:wallVert,
+ fragmentShader:`${lightGLSL} uniform vec3 col;uniform float grain;varying vec3 vW;varying vec3 vN;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ void main(){vec2 q=abs(vN.x)>.5?vW.zy:vW.xy;float pl=n2(q*3.)*.5+n2(q*11.)*.3+n2(q*37.)*.2;   // soft plaster
+  float skirt=smoothstep(.16,.15,vW.y);                                                         // skirting board
+  float ao=smoothstep(0.,.5,vW.y)*.22+.78; ao*=smoothstep(${RH.toFixed(1)},${(RH-.5).toFixed(1)},vW.y)*.12+.88; float edge=abs(vN.x)>.5?abs(vW.z+${(RL/2).toFixed(1)})-${(RL/2-.4).toFixed(1)}:abs(vW.x)-${(RW/2-.4).toFixed(1)}; ao*=1.-.14*smoothstep(0.,.4,edge);
+  vec3 c=col*(1.-grain+grain*2.*pl);c=mix(c,col*.82,skirt);
+  gl_FragColor=vec4(c*light(vW,vN)*ao,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+ }`});}
+
+const plaster='#F1EADC', wine='#6A1A1A';
+const room=new THREE.Group();scene.add(room);
+function plane(w,h,mat,pos,rotY=0,rotX=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(...pos);m.rotation.set(rotX,rotY,0);room.add(m);return m}
+plane(RL,RH,wallMat(plaster),[-RW/2,RH/2,-RL/2],Math.PI/2);       // left wall
+plane(RL,RH,wallMat(plaster),[RW/2,RH/2,-RL/2],-Math.PI/2);       // right wall
+plane(RW,RH,wallMat(wine,.04),[0,RH/2,-RL],0);                    // end wall, wine red
+plane(RW,RH,wallMat(plaster),[0,RH/2,0],Math.PI);                 // back wall
+
+// floor: pale oak boards, with a soft reflection of the room
+const floorMat=new THREE.ShaderMaterial({uniforms:{...U},vertexShader:wallVert,
+ fragmentShader:`${lightGLSL} varying vec3 vW;varying vec3 vN;
+ float h(float x){return fract(sin(x*91.7)*43758.5);}
+ float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+1.),f.x),f.y);}
+ void main(){vec2 q=vW.xz;float m=nz(q*.7)*.5+nz(q*2.3)*.3+nz(q*9.)*.2;
+  vec3 oak=vec3(.86,.82,.75)*(.94+.08*m);
+  float joint=smoothstep(.006,.0,abs(fract(vW.z/4.)-.5)*4.-1.98)*0.;oak*=1.-.08*smoothstep(.0,.01,.01-abs(fract((vW.z+.0)/4.)*4.-2.)*.0);
+  float dw=${(RW/2).toFixed(2)}-abs(vW.x);float de=vW.z+${RL.toFixed(1)};float d=min(dw,de);float wallAO=(1.-.30*exp(-d*3.2))*(1.-.10*exp(-d*.9));vec3 c=oak*light(vW,vN)*.95*wallAO;
+  gl_FragColor=vec4(c,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+ }`});
+const floor=plane(RW,RL,floorMat,[0,0,-RL/2],0,-Math.PI/2);
+
+// ceiling with long daylight slots
+const ceilMat=new THREE.ShaderMaterial({uniforms:{room:U.room},vertexShader:wallVert,fragmentShader:`uniform float room;varying vec3 vW;
+ void main(){float inGlass=smoothstep(1.32,1.3,abs(vW.x))*smoothstep(.6,.62,-vW.z)*smoothstep(.6,.62,vW.z+${RL.toFixed(1)});
+  float mz=smoothstep(.03,.0,abs(fract(vW.z/2.6)-.5)*2.6);float mx=smoothstep(.02,.0,abs(vW.x));
+  vec3 glass=vec3(1.,.99,.965)*(1.-.08*max(mx,mz))*(1.-.12*pow(abs(vW.x)/1.3,2.));
+  float lip=smoothstep(1.42,1.32,abs(vW.x))*(1.-inGlass);
+  vec3 cove=vec3(.90,.87,.81)*(.82+.18*smoothstep(${(RW/2).toFixed(2)},1.4,abs(vW.x)))-lip*.12;
+  gl_FragColor=vec4(mix(cove,glass,inGlass)*(.55+.45*room),1.);
+  #include <colorspace_fragment>
+ }`});
+plane(RW,RL,ceilMat,[0,RH,-RL/2],0,Math.PI/2);
+
+function softTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,4,64,64,62);r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);return t}
+
+// lettering on the end wall
+function textTex(lines,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');lines.forEach(([txt,font,col,y,ls])=>{g.font=font;g.fillStyle=col;if(ls)g.letterSpacing=ls;g.textAlign='center';g.fillText(txt,w/2,y)});const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+
+// ---------------- the pictures ----------------
+const frameMat=new THREE.MeshBasicMaterial({color:'#231A13'});
+const pics=[];
+async function hang(){
+ const texs=await Promise.all(ART.map(a=>loadTex('p/'+a[0]+'.jpg')));
+ ART.forEach((a,i)=>{const [f,title,line,wall,along,w]=a;const tex=texs[i];const ar=tex.image.height/tex.image.width;const h=w*ar;
+  const mount=Math.min(.15,w*.13),fw=.028,depth=.04;
+  const g=new THREE.Group();
+  const picMat=new THREE.ShaderMaterial({uniforms:{map:{value:tex},L:{value:1}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`uniform sampler2D map;uniform float L;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);float v=1.-.18*pow(length(vUv-.5)*1.3,2.);gl_FragColor=vec4(c.rgb*L*v,1.);
+   #include <colorspace_fragment>
+   }`});
+  picMat.uniforms.map.value.colorSpace=THREE.SRGBColorSpace;
+  const mountMat=new THREE.ShaderMaterial({uniforms:{L:{value:1}},vertexShader:`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float L;void main(){gl_FragColor=vec4(vec3(.95,.92,.86)*L,1.);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+   }`});
+  const W=w+2*mount,H=h+2*mount;
+  const back=new THREE.Mesh(new THREE.BoxGeometry(W+2*fw,H+2*fw,depth),frameMat);back.position.z=depth/2;g.add(back);
+  const mnt=new THREE.Mesh(new THREE.PlaneGeometry(W,H),mountMat);mnt.position.z=depth+.003;g.add(mnt);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),picMat);p.position.z=depth+.009;g.add(p);
+  // bevel line of the mount
+  const bev=new THREE.Mesh(new THREE.PlaneGeometry(w+.012,h+.012),new THREE.MeshBasicMaterial({color:'#FFFDF8'}));bev.position.z=depth+.006;g.add(bev);
+  // soft shadow the frame casts on the wall, light from above
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(W*1.45,H*1.55),new THREE.MeshBasicMaterial({map:softTex(),transparent:true,opacity:.34,depthWrite:false,color:'#000'}));sh.position.set(0,-.11,.012);g.add(sh);
+  // the wall label, beside the picture
+  const lt=textTex([[title.length>26?title.slice(0,title.lastIndexOf(' ',26)):title,'500 34px "EB Garamond"','#1A1916',58],[title.length>26?title.slice(title.lastIndexOf(' ',26)+1):'','500 34px "EB Garamond"','#1A1916',98],[line,'400 26px "EB Garamond"','#44423D',title.length>26?140:100],['CHARLIE ROGERS','500 18px Jost','#7A1F1F',title.length>26?182:142,'3px']],440,210);
+  const lab=new THREE.Mesh(new THREE.PlaneGeometry(.26,.124),new THREE.MeshBasicMaterial({map:lt,transparent:true}));
+  const labBg=new THREE.Mesh(new THREE.PlaneGeometry(.27,.134),mountMat);
+  if(wall!=='E'){labBg.position.set(W/2+fw+.32,-.32,.01);lab.position.set(W/2+fw+.32,-.32,.016);g.add(labBg,lab)}
+  let pos,ry;
+  if(wall==='L'){pos=new THREE.Vector3(-RW/2,CENTRE_Y,along);ry=Math.PI/2}else if(wall==='R'){pos=new THREE.Vector3(RW/2,CENTRE_Y,along);ry=-Math.PI/2}else{pos=new THREE.Vector3(0,CENTRE_Y+.05,-RL);ry=0}
+  g.position.copy(pos);g.rotation.y=ry;room.add(g);
+  const nrm=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),ry);
+  U.pools.value[i].set(pos.x,pos.y,pos.z,Math.max(W,H)*.95+.25);
+  pics.push({g,picMat,mountMat,pos,nrm,W,H,title,line});
+ });
+ // his name on the end wall, above Bensham Road
+ const nm=textTex([['Charlie Rogers','500 120px "EB Garamond"','#F2EBDC',140],['GATESHEAD  ·  1930 TO 2020','500 30px Jost','#E6C27A',214,'8px']],1400,260);
+ const name=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.483),new THREE.MeshBasicMaterial({map:nm,transparent:true,toneMapped:false}));name.position.set(0,3.35,-RL+.02);room.add(name);
+}
+
+// ---------------- post: vignette, grain, a warm grade ----------------
+const rt=new THREE.WebGLRenderTarget(2,2,{type:THREE.HalfFloatType,samples:4}),rt2=new THREE.WebGLRenderTarget(2,2,{type:THREE.HalfFloatType,samples:4});
+const post=new THREE.ShaderMaterial({uniforms:{tex:{value:rt.texture},tex2:{value:rt2.texture},mixB:{value:0},dofA:{value:0},dofB:{value:0},t:{value:0},res:{value:new THREE.Vector2()}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`uniform sampler2D tex,tex2;uniform float mixB,t,dofA,dofB;uniform vec2 res;varying vec2 vUv;
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ void main(){vec2 q=vUv-vec2(.5,.52);q.y*=1.4;float fa=dofA*smoothstep(.12,.55,length(q)),fb=dofB*smoothstep(.12,.55,length(q));
+  vec3 a=vec3(0.),b=vec3(0.);float W=0.;for(int i=0;i<16;i++){float an=float(i)*2.39996;float r=sqrt(float(i)/16.);vec2 o=vec2(cos(an),sin(an))*r*vec2(1.,res.x/res.y)*.014;
+   a+=texture2D(tex,vUv+o*fa).rgb;b+=texture2D(tex2,vUv+o*fb).rgb;W+=1.;}
+  vec3 c=mix(a/W,b/W,mixB);
+  vec2 d=vUv-.5;d.y*=1.25;float v=1.-dot(d,d)*.55;c*=v;
+  c=mix(c,c*vec3(1.03,1.,.94),.6);                   // a touch warmer
+  c+=(h(vUv*res+t*60.)-.5)*.035;                     // fine film grain
+  gl_FragColor=vec4(c,1.);}`});
+const postScene=new THREE.Scene();postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),post));const postCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+
+
+function resize(){const w=holder.clientWidth,h=holder.clientHeight,pr=Math.min(2,devicePixelRatio||1);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);
+ rt.setSize(w*pr,h*pr);rt2.setSize(w*pr,h*pr);post.uniforms.res.value.set(w*pr,h*pr);
+ S.style.transform=`scale(${w/1080})`;camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(holder);
+
+// ---------------- the tour ----------------
+// a stop: where the camera stands, what it looks at, and which picture is lit
+const lookAtPic=(i,dist,side=0,up=0)=>{const p=pics[i];return {pos:p.pos.clone().addScaledVector(p.nrm,dist).add(new THREE.Vector3(0,up,0)).addScaledVector(new THREE.Vector3().crossVectors(p.nrm,new THREE.Vector3(0,1,0)),side),look:p.pos.clone().add(new THREE.Vector3(0,up*.35,0))}};
+// each shot: start, end, camera from/to, yaw (0 = down the room), vertical lens, lens shift, lit picture
+let OPEN_MV='',SHOTS=[],LABS=[],LINES=[],XF=.6,CARD=31,T=36;
+function buildTour(){
+ const v=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const frame=i=>{const w=ART[i][3],p=pics[i].pos,W=pics[i].W,H=pics[i].H;
+   const n=w==='L'?v(1,0,0):w==='R'?v(-1,0,0):v(0,0,1), left=w==='L'?v(0,0,1):w==='R'?v(0,0,-1):v(-1,0,0);return {p,n,left,w,W,H}};
+ const at=(f,dn,dl,dy)=>f.p.clone().addScaledVector(f.n,dn).addScaledVector(f.left,dl).add(v(0,dy,0));
+ const CLOSE=[
+  f=>({from:at(f,1.05,1.25,.06),to:at(f,.92,.62,.02),look0:at(f,0,.10,.03),look1:at(f,0,-.10,0),fov:38,dof:1,mv:'raking in from the left'}),
+  f=>({from:at(f,1.6,.18*f.W,-.05*f.H),to:at(f,1.05,.18*f.W,-.05*f.H),look0:at(f,0,.18*f.W,-.05*f.H),look1:at(f,0,.18*f.W,-.05*f.H),fov:32,dof:1,mv:'pushing in on a detail'}),
+  f=>({from:at(f,1.15,-1.35,-.02),to:at(f,1.25,-.85,-.08),look0:at(f,0,-.30,-.04),look1:at(f,0,.05,-.10),fov:36,dof:.8,mv:'raking in from the right'}),
+  f=>({from:at(f,1.1,0,.24*f.H),to:at(f,1.05,0,-.22*f.H),look0:at(f,0,0,.24*f.H),look1:at(f,0,0,-.22*f.H),pitch0:.06,pitch1:-.06,fov:34,dof:1,mv:'coming down the picture'}),
+  f=>({from:at(f,1.15,-.30,-.30),to:at(f,1.05,-.22,.26),look0:at(f,0,-.02,-.30),look1:at(f,0,-.04,.26),pitch0:-.05,pitch1:.10,fov:34,dof:1,mv:'rising up the picture'}),
+  f=>({from:at(f,1.0,.22*f.W,-.02*f.H),to:at(f,1.0,-.22*f.W,-.02*f.H),look0:at(f,0,.22*f.W,-.02*f.H),look1:at(f,0,-.22*f.W,-.02*f.H),fov:33,dof:1,mv:'tracking across the street'}),
+ ];
+ const ids=CFG.tour.map(k=>ART.findIndex(a=>a[0]===k)).filter(i=>i>=0&&ART[i][3]!=='E').slice(0,3);
+ const END=ART.findIndex(a=>a[3]==='E');
+ SHOTS=[];LABS=[];LINES=[];let c=0,li=0;const add=(sh,dur)=>{sh.a=c?c-XF:0;sh.b=sh.a+dur;c=sh.b;SHOTS.push(sh);return sh};
+ const close=(f,i,kind,dur)=>{const sh=add({...CLOSE[kind](f),shift:0,lit:i,keep:1},dur);const L=CFG.lines[li++];if(L)LINES.push([L,sh.a+.55,dur-.75]);return sh};
+ const OPEN={
+  axis:{from:v(0,1.5,-.6),to:v(0,1.5,-2.1),yaw:0,fov:50,shift:.10,mv:'A still, symmetrical view down the room to his name, moving slowly in.'},
+  crane:{from:v(0,1.2,-1.4),to:v(0,3.1,-2.4),yaw:0,fov:50,shift:.10,mv:'Rising slowly from low down towards the laylight, looking down the room.'},
+  truck:{from:v(-2.3,1.5,-2.6),to:v(2.1,1.5,-2.6),yaw:0,fov:50,shift:.10,mv:'Sliding sideways across the room, the far wall staying in view.'},
+  corner:{from:v(2.7,1.6,-.9),to:v(1.5,1.6,-3.4),yaw:.3,fov:48,shift:.10,mv:'From the corner by the door, on a diagonal across the room.'},
+  side:{from:v(-2.7,1.55,-3.6),to:v(-2.7,1.55,-6.8),yaw:-.5,fov:50,shift:.10,mv:'Close to the left wall, gliding down the room and looking across at the pictures opposite.'},
+ };
+ const o=OPEN[CFG.opening]||OPEN.axis;OPEN_MV=o.mv;
+ add({...o,lit:-1},5.2);
+ const ORD=[0,3,2,1,4,5];let ci=0;
+ ids.forEach((i,k)=>{const f=frame(i);const yaw=f.w==='L'?Math.PI/2:-Math.PI/2;
+  const slide=k%2===0;const sh=slide?{from:at(f,4.5,f.w==='L'?-2.0:2.0,0).setY(1.55),to:at(f,4.5,0,0).setY(1.55),yaw,fov:44,shift:.13,lit:i,settle:.75}
+                                     :{from:at(f,4.8,0,0).setY(1.55),to:at(f,4.3,0,0).setY(1.55),yaw,fov:44,shift:.13,lit:i};
+  add(sh,slide?4.4:4.2);LABS.push([i,sh.a+(slide?1.9:.8),slide?2.5:3.4,0]);
+  for(let n=0;n<CFG.closes;n++)close(f,i,ORD[ci++%ORD.length],3.3);});
+ const fe=frame(END);const se=add({from:v(0,1.65,-RL+6.6),to:v(0,1.65,-RL+5.4),yaw:0,fov:46,shift:.10,lit:END},5.0);LABS.push([END,se.a+1.1,3.7,1]);
+ {const sh=add({from:at(fe,1.75,.3*fe.W,-.04*fe.H),to:at(fe,1.6,-.3*fe.W,-.04*fe.H),look0:at(fe,0,.3*fe.W,-.04*fe.H),look1:at(fe,0,-.3*fe.W,-.04*fe.H),fov:36,dof:.6,shift:0,lit:END,keep:1,mv:'tracking across the street'},4.0);const L=CFG.lines[li++];if(L)LINES.push([L,sh.a+.55,3.25]);}
+ CARD=c-.6;T=CARD+5;}
+
+function shotCam(sh,t){const u=cl((t-sh.a)/(sh.b-sh.a));const k=sh.settle?(u<sh.settle?1-Math.pow(1-u/sh.settle,2.2):1)*.96+u*.04:sm(u)*.25+u*.75;   // near-linear, soft at the ends
+ const pos=sh.from.clone().lerp(sh.to,k);let yaw=sh.yaw;
+ if(sh.look0){const L=sh.look0.clone().lerp(sh.look1,k);yaw=Math.atan2(-(L.x-pos.x),-(L.z-pos.z))}
+ const pitch=sh.pitch0!=null?lerp(sh.pitch0,sh.pitch1,k):0;
+ return {pos,yaw,pitch,fov:sh.fov,shift:sh.shift,dof:sh.dof||0}}
+function setCam(c){camera.position.copy(c.pos);camera.rotation.set(c.pitch||0,c.yaw,0,'YXZ');
+ const n=camera.near,h=Math.tan(THREE.MathUtils.degToRad(c.fov/2))*n,w=h*camera.aspect;
+ camera.projectionMatrix.makePerspective(-w,w,h*(1-c.shift),-h*(1+c.shift),n,camera.far);camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();camera.updateMatrixWorld()}
+function focusAt(t){const f=new Float32Array(N);SHOTS.forEach(sh=>{if(sh.lit<0)return;const on=sh.keep?sh.a-2:sh.a+(sh.lit===1?3.0:1.0);f[sh.lit]=Math.max(f[sh.lit],Math.min(sm((t-on)/1.6),1-sm((t-sh.b+.6)/1.)))});return f}
+
+// ---------------- words on screen ----------------
+const el=(tag,css,html,parent=S)=>{const e=document.createElement(tag);e.style.cssText=css;if(html!=null)e.innerHTML=html;parent.appendChild(e);return e};
+const words=(e,text)=>{e.innerHTML='';return text.trim().split(/\s+/).map((w,i)=>{if(i)e.appendChild(document.createTextNode(' '));const s=document.createElement('span');s.className='w';s.textContent=w;e.appendChild(s);return s})};
+const env=(t,start,len,fin=.6,fout=.5)=>Math.min(out((t-start)/fin),1-ease((t-(start+len-fout))/fout));
+const reveal=(sp,t,start,step=.07,dur=.6,rise=22)=>sp.forEach((s,i)=>{const k=out((t-start-i*step)/dur);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*rise}px)`});
+const topg=el('div','display:none');
+const botg=el('div','position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(40,10,10,0),rgba(30,8,8,.78) 62%)');
+const open=el('div','position:absolute;left:90px;right:150px;top:300px;color:#1A1916');
+el('div','font-size:30px;color:#7A1F1F;margin-bottom:22px',`<span class="rk">${CFG.kick}</span>`,open);
+const oh=el('div','font-size:76px;line-height:1.05;font-weight:500','',open);const osp=words(oh,CFG.open);
+let LAB=[];const mkLab=()=>LAB=LABS.map(([i,s,l,dark])=>{const d=el('div',`position:absolute;left:90px;right:150px;bottom:440px;color:${dark?'#F2EBDC':'#1A1916'}`);
+ el('div',`font-size:28px;color:${dark?'#E6C27A':'#7A1F1F'};margin-bottom:20px`,'<span class="rk">Charlie Rogers</span>',d);const hd=el('div','font-size:72px;line-height:1.05;font-weight:500','',d);const ln=el('div',`font-size:44px;font-style:italic;color:${dark?'#E9E1CF':'#44423D'};margin-top:16px`,'',d);return {i,s,l,d,hd,ln,sp:null}});
+const card=el('div','position:absolute;inset:0;background:#FAF6EE;color:#1A1916;opacity:0');
+const ci=el('img','position:absolute;left:90px;top:330px;width:170px;height:170px',null,card);ci.src='emblem.svg';
+el('div','position:absolute;left:90px;top:560px;font-size:30px;color:#7A1F1F','<span class="rk">From the gallery</span>',card);
+const cc=el('div','position:absolute;left:90px;right:150px;top:620px;display:flex;flex-direction:column;align-items:flex-start',null,card);
+const ch=el('div','font-size:104px;font-weight:500;line-height:1.02','',cc);const csp=words(ch,CFG.card);
+const cs2=el('div','font-size:48px;font-style:italic;color:#7A1F1F;line-height:1.22;margin-top:34px',CFG.sub,cc);
+const cu=el('div','display:inline-flex;align-items:center;gap:22px;font-size:32px;white-space:nowrap;color:#FAF6EE;background:#7A1F1F;padding:30px 40px;margin-top:70px',`<span class="rk">${CFG.cta}</span>`,cc);
+const G=el('div','position:absolute;inset:0;z-index:9;display:none');
+['left:0;right:0;top:0;height:270px','left:0;right:0;bottom:0;height:400px','right:0;width:140px;top:270px;bottom:400px'].forEach(c=>el('div','position:absolute;background:rgba(220,0,80,.28);'+c,null,G));
+el('div','position:absolute;left:0;right:0;top:285px;height:1350px;outline:4px dashed rgba(0,160,255,.9);outline-offset:-4px',null,G);
+
+let LN=[];const mkLines=()=>LN=LINES.map(([L,s,l])=>{const d=el('div','position:absolute;left:90px;right:150px;bottom:440px;color:#F2EBDC');el('div','font-size:28px;color:#E6C27A;margin-bottom:18px',`<span class="rk">${L[0]}</span>`,d);const hd=el('div','font-size:64px;line-height:1.08;font-style:italic','',d);return {s,l,d,sp:words(hd,L[1])}});
+function words2(){mkLines();mkLab();LAB.forEach(L=>{const p=ART[L.i];L.sp=words(L.hd,p[1]);L.ln.textContent=p[2]})}
+
+// ---------------- frame ----------------
+function render(t){
+ const f=focusAt(t);let any=0;for(let i=0;i<N;i++)any=Math.max(any,f[i]);
+ U.room.value=1-.26*any;
+ for(let i=0;i<N;i++){U.poolI.value[i]=(.45+.85*f[i])*(1-.6*any+.6*f[i]);const L=lerp(.9,1.04,f[i])*(1-.3*any+.3*f[i]);pics[i].picMat.uniforms.L.value=L;pics[i].mountMat.uniforms.L.value=L*.96}
+ U.time.value=t;post.uniforms.t.value=t;
+ const live=SHOTS.filter(sh=>t>=sh.a&&t<sh.b+.001);const A=live[0]||SHOTS[SHOTS.length-1],B=live[1];
+ const ca=shotCam(A,t);post.uniforms.dofA.value=ca.dof;setCam(ca);renderer.setRenderTarget(rt);renderer.render(scene,camera);
+ if(B){const cb=shotCam(B,t);post.uniforms.dofB.value=cb.dof;setCam(cb);renderer.setRenderTarget(rt2);renderer.render(scene,camera);post.uniforms.mixB.value=sm((t-B.a)/XF)}else post.uniforms.mixB.value=0;
+ renderer.setRenderTarget(null);renderer.render(postScene,postCam);
+ // words
+ const o=env(t,.6,4.6,.9,.8);open.style.opacity=o;reveal(osp,t,.7,.08,.7);topg.style.opacity=Math.max(o,...LAB.map(L=>0));
+ let lb=0;LAB.forEach((L,ix)=>{const e=env(t,L.s,L.l,.7,.6);L.d.style.opacity=e;reveal(L.sp,t,L.s+.15,.06,.6);L.ln.style.opacity=out((t-L.s-.6)/.6)*e;if(L.i===ART.length-1)lb=Math.max(lb,e)});LN.forEach(L=>{const e=env(t,L.s,L.l,.6,.5);L.d.style.opacity=e;reveal(L.sp,t,L.s+.1,.05,.55);lb=Math.max(lb,e)});botg.style.opacity=lb;
+ const c=ease((t-CARD)/1.1);card.style.opacity=c;reveal(csp,t,CARD+.5,.08,.7);ci.style.opacity=out((t-CARD-.3)/.7);cs2.style.opacity=out((t-CARD-1.1)/.7);cu.style.opacity=out((t-CARD-1.8)/.7);
+ document.getElementById('clock').textContent=t.toFixed(1)+' s';
+}
+let t=0,playing=false,prev=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000);prev=now;if(playing){t+=dt;if(t>T)t=0}render(t)}
+const playB=document.getElementById('play');playB.onclick=()=>{playing=!playing;playB.textContent=playing?'Pause':'Play'};
+document.getElementById('again').onclick=()=>{t=0;playing=true;playB.textContent='Pause'};
+const gB=document.getElementById('guide');gB.onclick=()=>{const on=gB.getAttribute('aria-pressed')!=='true';gB.setAttribute('aria-pressed',on);G.style.display=on?'block':'none'};
+{const cur=Q0.get('set')||'shop';document.getElementById('sets').innerHTML=Object.entries(PRESETS).map(([k,v])=>`<button type="button" data-set="${k}" aria-pressed="${k===cur}">${v.name}</button>`).join('');
+ document.getElementById('sets').onclick=e=>{const b=e.target.closest('button');if(!b)return;location.hash='set='+b.dataset.set;location.reload()};}
+window.__mids=()=>[...SHOTS.map(s=>+((s.a+s.b)/2).toFixed(1)),+(CARD+3).toFixed(1)];window.__seek=x=>{t=x;playing=false;render(t)};
+await Promise.all([document.fonts.load('500 34px "EB Garamond"'),document.fonts.load('400 26px "EB Garamond"'),document.fonts.load('500 18px Jost')]).catch(()=>{});
+await hang();room.traverse(o=>{if(o.material)o.material.side=THREE.DoubleSide});buildTour();words2();resize();
+{const E=ART.findIndex(a=>a[3]==='E');const st=[OPEN_MV+' The opening words.'];let cur=null;
+ SHOTS.forEach(sh=>{if(sh.lit<0)return;if(!sh.keep){cur=[ART[sh.lit][1]+(sh.lit===E?', on the end wall':'')+', lit on its own',[]];st.push(cur);return}cur&&cur[1].push(sh.mv)});
+ const out=st.map(x=>typeof x==='string'?x:`${x[0]}; then ${x[1].length} close-ups, ${x[1].join(', ')}.`);out.push(`The closing card: \u201c${CFG.card}\u201d`);
+ document.getElementById('steps').innerHTML=out.map(x=>`<li>${x}</li>`).join('')}
+document.getElementById('load').style.display='none';playing=true;requestAnimationFrame(loop);
+</script>
+</body></html>

@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en-GB"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charlie Rogers December Social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6EE;--warm:#F2EBDC;--ink:#1A1916;--soft:#44423D;--mute:#6B6860;--rule:#D9D2C0;--red:#7A1F1F;--deep:#5E1414;--slate:#4A5B6E;--ochre:#B8842C;--sage:#8B9B7A;--brick:#A85842;
+--bg:var(--paper);--card:var(--warm);--text:var(--ink);--muted:var(--mute);--line:var(--rule);--accent:var(--red);--chip:#EDE5D3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1916;--card:#23211C;--text:#F2EBDC;--muted:#ABA596;--line:#3A372F;--accent:#E0907E;--chip:#2C2A24}}
+:root[data-theme="dark"]{--bg:#1A1916;--card:#23211C;--text:#F2EBDC;--muted:#ABA596;--line:#3A372F;--accent:#E0907E;--chip:#2C2A24}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.5;font-variant-numeric:oldstyle-nums proportional-nums}
+.sans{font-family:Jost,system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.rh{font-family:Jost,sans-serif;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-variant-numeric:lining-nums}
+h1,h2,h3,h4{font-weight:500;text-wrap:balance;margin:0}
+p{text-wrap:pretty}
+/* masthead (square corners, no shadows: house rule) */
+.mast{background:var(--paper);border-bottom:2px solid var(--red);color:var(--ink)}
+.mast .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
+.mast .wm{min-width:0}
+@media (max-width:560px){.mast .wm small{letter-spacing:.1em;font-size:10.5px}.thm button{padding:7px 9px;font-size:12px}.mast img{width:40px;height:40px}}
+.mast img{width:46px;height:46px}
+.mast .wm{font-size:24px;line-height:1;color:var(--ink)}
+.mast .wm small{display:block;margin-top:5px;font-family:Jost,sans-serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.thm{display:flex;margin-left:auto;border:1px solid var(--rule)}
+.thm button{font:500 13px Jost,sans-serif;color:var(--ink);background:transparent;border:0;padding:8px 13px;cursor:pointer}
+.thm button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+/* hero */
+.hero{background:var(--deep);color:#F2EBDC;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;padding-top:60px;padding-bottom:90px}
+.hgrid>*{min-width:0}
+.hero .rh{color:#E6C27A}
+.hero h1{font-size:clamp(46px,7vw,92px);line-height:.98;letter-spacing:-.015em;margin:18px 0 22px}
+.hero h1 em{color:#E6C27A}
+.hero p.lead{max-width:600px;font-size:21px;color:#E9DFCB;margin:0}
+.plat{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.plat span{font:500 13px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(242,235,220,.45);padding:6px 12px}
+.plat span.opt{opacity:.6;border-style:dashed}
+.hstats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:34px;border-top:1px solid rgba(242,235,220,.25);padding-top:22px}
+.hstats div{padding:0 26px;border-left:1px solid rgba(242,235,220,.25)}
+.hstats div:first-child{padding-left:0;border-left:0}
+.hstats b{display:block;font-size:52px;font-weight:500;line-height:1;font-variant-numeric:lining-nums}
+.hstats b i{font-style:normal;color:#E6C27A;font-size:.6em}
+.hstats span{display:block;margin-top:8px;font:500 12.5px/1.3 Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#D9CBB0}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font:500 15px Jost,sans-serif;padding:13px 22px;background:#F2EBDC;color:var(--deep)}
+.btn.ghost{background:transparent;color:#F2EBDC;outline:1px solid rgba(242,235,220,.5);outline-offset:-1px}
+@media (max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);gap:44px;padding-bottom:120px}}
+@media (max-width:560px){.hero p.lead{font-size:19px}.hstats{grid-template-columns:1fr 1fr;row-gap:20px}.hstats div{padding:0 0 0 16px}.hstats div:nth-child(odd){padding-left:0;border-left:0}.hstats b{font-size:42px}}
+/* phone: a device, so rounded corners here are the one documented exception */
+.phone{position:relative;width:300px;margin:0 auto;transform:rotate(2deg)}
+.phone .body{border-radius:48px;padding:11px;background:#0d0c0a;outline:1.5px solid #4a443a}
+.phone .scr{position:relative;aspect-ratio:9/19.5;border-radius:38px;overflow:hidden;background:#000;container-type:inline-size}
+.phone .island{position:absolute;left:50%;top:2.4%;width:30%;height:3.6%;margin-left:-15%;border-radius:99px;background:#000;z-index:6}
+.phone .sbar{position:absolute;left:9%;right:9%;top:2.7%;display:flex;justify-content:space-between;color:#fff;font:600 4.4cqw -apple-system,sans-serif;z-index:5}
+.tagp{position:absolute;left:-70px;top:140px;background:var(--paper);color:var(--ink);padding:12px 16px;max-width:210px;border-left:4px solid var(--red);font:500 13px/1.3 Jost,sans-serif;transform:rotate(-2deg);transition:opacity .28s;z-index:7}
+.tagp b{display:block;font:500 18px/1.15 "EB Garamond",serif;margin:3px 0}
+.tagp em{font-style:normal;color:var(--red);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.tagp.hide{opacity:0}
+.fhint{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;font:500 13px Jost,sans-serif;color:#E9DFCB}
+.fhint b{font-weight:600;color:#fff;margin-right:6px}
+@media (max-width:900px){.tagp{left:-30px;top:96px}}
+@media (max-width:420px){.phone{width:250px}.tagp{left:-12px;max-width:170px}}
+.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}
+.feed::-webkit-scrollbar{display:none}
+.fs{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000;container-type:inline-size}
+.fs .med{position:absolute;left:0;right:0;top:6%;aspect-ratio:9/16}
+.fs .med>.frame{position:absolute;inset:0}
+.fs.fp{color:#fff;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.fs.fp .ph{position:absolute;left:0;right:0;top:13%;display:flex;align-items:center;gap:2.6cqw;padding:0 3.4cqw;font-weight:700;font-size:3.8cqw}
+.fs.fp .ph small{display:block;font-weight:400;font-size:3cqw;opacity:.7}
+.fs.fp .pm{position:absolute;left:0;right:0;top:calc(13% + 11cqw);aspect-ratio:4/5}
+.fs.fp .pm>.frame{position:absolute;inset:0}
+.fs.fp .pa{position:absolute;left:0;right:0;top:calc(13% + 11cqw + 125cqw);display:flex;gap:4cqw;padding:2.6cqw 3.4cqw}
+.fs.fp .pa i{width:6.6cqw;height:6.6cqw}.fs.fp .pa i:last-child{margin-left:auto}
+.fs.fp .pc{position:absolute;left:3.4cqw;right:3.4cqw;top:calc(13% + 11cqw + 138cqw);font-size:3.5cqw;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{display:inline-block;flex:none;border-radius:50%;background:#5e1414 url(/social/assets/emblem-dark.svg) center/100% no-repeat}
+.fs .av{width:8cqw;height:8cqw}
+/* Instagram chrome */
+.ig{position:absolute;inset:0;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none;z-index:3}
+.ig svg,.pa svg,.igf .a svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ig .top{position:absolute;left:5cqw;right:5cqw;top:var(--igt,4cqw);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:6cqw}
+.ig .top i{width:7cqw;height:7cqw}
+.ig .rail{position:absolute;right:3.4cqw;bottom:var(--igb,14cqw);display:flex;flex-direction:column;align-items:center;gap:4.4cqw}
+.ig .rail i{display:block;width:7.4cqw;height:7.4cqw}
+.ig .who{position:absolute;left:4cqw;right:16cqw;bottom:var(--igb,14cqw)}
+.ig .who .u{display:flex;align-items:center;gap:2.4cqw;font-weight:700;font-size:3.9cqw}
+.ig .who .av{width:8.4cqw;height:8.4cqw}
+.ig .who .f{border:.35cqw solid rgba(255,255,255,.85);border-radius:1.8cqw;padding:.6cqw 2.4cqw;font-size:3.3cqw}
+.ig .who p{margin:2.2cqw 0 0;font-size:3.5cqw;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ig .nav{position:absolute;left:0;right:0;bottom:0;height:var(--ign,9cqw);background:#000;display:flex;justify-content:space-around;align-items:center}
+.ig .nav i{width:6.4cqw;height:6.4cqw}
+.ig .nav b{width:6.4cqw;height:6.4cqw}
+.ig.st .bars{position:absolute;left:2.6cqw;right:2.6cqw;top:2.6cqw;display:flex;gap:1cqw}
+.ig.st .bars b{flex:1;height:.7cqw;background:rgba(255,255,255,.4)}
+.ig.st .bars b.on{background:#fff}
+.ig.st .hd{position:absolute;left:3.4cqw;right:3.4cqw;top:5.4cqw;display:flex;align-items:center;gap:2.2cqw;font-weight:700;font-size:3.6cqw}
+.ig.st .hd .av{width:7.6cqw;height:7.6cqw}
+.ig.st .hd em{font-style:normal;font-weight:400;opacity:.8}
+.ig.st .hd i{margin-left:auto;width:6cqw;height:6cqw}
+.ig.st .rp{position:absolute;left:3.4cqw;right:3.4cqw;bottom:3cqw;display:flex;align-items:center;gap:3cqw}
+.ig.st .rp span{flex:1;border:.35cqw solid rgba(255,255,255,.8);border-radius:99px;padding:2.2cqw 4cqw;font-size:3.6cqw}
+.ig.st .rp i{width:7cqw;height:7cqw}
+.igf{background:#fff;color:#111;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;outline:1px solid var(--line)}
+.igf .h{display:flex;align-items:center;gap:9px;padding:9px 11px;font-weight:700;font-size:13px}
+.igf .h .av{width:30px;height:30px}
+.igf .h small{display:block;font-weight:400;font-size:11px;color:#666}
+.igf .h .dots{margin-left:auto;font-weight:900;letter-spacing:1px}
+.igf .a{display:flex;gap:14px;padding:10px 12px 4px}
+.igf .a i{width:24px;height:24px}.igf .a i:last-child{margin-left:auto}
+.igf .c{padding:2px 12px 12px;font-size:12.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* frames and the motion previews, all sized in container units */
+.frame{position:relative;width:100%;overflow:hidden;background:#1A1916;container-type:inline-size}
+.r916{aspect-ratio:9/16}
+.live{position:absolute;inset:0;display:block;color:inherit;text-decoration:none}.live img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.live span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#FAF6EE;color:#1A1916;padding:10px 14px;border:1px solid #1A1916}.live:hover span{background:#7A1F1F;color:#FAF6EE;border-color:#7A1F1F}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.style{font:500 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text);border:1px solid var(--line);padding:3px 9px}.r45{aspect-ratio:4/5}
+.mg{position:absolute;inset:0;color:var(--ink);font-family:"EB Garamond",serif}
+.mg .rk{font:500 3.1cqw Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.mg .sig{position:absolute;left:0;right:0;bottom:0;height:11cqw;display:flex;align-items:center;gap:2.4cqw;padding:0 5cqw;background:var(--paper);border-top:.4cqw solid var(--red)}
+.mg .sig img{width:6.6cqw;height:6.6cqw}
+.mg .sig b{font-weight:500;font-size:4.4cqw}
+.mg .sig span{margin-left:auto;font:500 2.9cqw Jost,sans-serif;letter-spacing:.1em;color:var(--mute)}
+/* reel: slow pan across the painting, words in beats, end card */
+.mg-reel{background:#1A1916}
+.mg-reel .kb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb var(--dur,24s) ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04) translateX(0)}to{transform:scale(1.18) translateX(var(--kx,-4%))}}
+.mg-reel .scrim{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(26,25,22,0) 0%,rgba(26,25,22,.72) 45%,rgba(26,25,22,.9) 100%)}
+.mg-reel .bt{position:absolute;left:7cqw;right:9cqw;bottom:22cqw;opacity:0;color:#F2EBDC}
+.mg-reel .bt .rk{color:#E6C27A;display:block;margin-bottom:2.4cqw}
+.mg-reel .bt b{display:block;font-weight:500;font-size:8.2cqw;line-height:1.08}
+.mg-reel .bt b em{color:#E6C27A}
+.mg-reel .bt.q b{font-style:italic;font-size:7.4cqw}
+.mg-reel .end{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10cqw;opacity:0}
+.mg-reel .end img{width:26cqw;height:26cqw;margin-bottom:6cqw}
+.mg-reel .end b{font-weight:500;font-size:9cqw;line-height:1.05}
+.mg-reel .end i{display:block;margin-top:3cqw;font-size:5.2cqw;color:var(--soft)}
+.mg-reel .end span{margin-top:7cqw;font:500 3.4cqw Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.mg-reel .end u{display:block;width:16cqw;height:.5cqw;background:var(--red);margin:5cqw auto 0;text-decoration:none}
+/* mount: a painting on a mat, with a museum label */
+.mg-mount{background:var(--warm);padding:9cqw 9cqw 0}
+.mg-mount .rk{display:block;margin-bottom:4.4cqw}
+.mg-mount .mat{background:var(--paper);padding:4cqw;outline:.3cqw solid var(--rule)}
+.mg-mount .mat img{display:block;width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;animation:mt 9s ease-in-out infinite alternate}
+@keyframes mt{from{filter:saturate(.9)}to{filter:saturate(1.08)}}
+.mg-mount .lab{margin-top:4.6cqw;border-left:.7cqw solid var(--red);padding-left:3cqw}
+.mg-mount .lab b{display:block;font-weight:500;font-style:italic;font-size:6.2cqw;line-height:1.1}
+.mg-mount .lab span{display:block;margin-top:1.4cqw;font:400 3.2cqw Jost,sans-serif;letter-spacing:.06em;color:var(--mute)}
+.mg-mount .tg{position:absolute;right:9cqw;top:8cqw;font:500 3cqw Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:var(--paper);padding:1.2cqw 2.4cqw}
+/* photo with a paper band */
+.mg-photo img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 40%)}
+.mg-photo .band{position:absolute;left:0;right:0;bottom:11cqw;background:var(--paper);padding:5cqw 6cqw 4.6cqw;border-top:.6cqw solid var(--red)}
+.mg-photo .band b{display:block;font-weight:500;font-size:7.6cqw;line-height:1.05;margin-top:1.8cqw}
+.mg-photo .band span{display:block;margin-top:2cqw;font:400 3.4cqw/1.35 Jost,sans-serif;color:var(--soft)}
+/* text card */
+.mg-text{background:var(--paper);padding:8cqw 8cqw 19cqw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.mg-text>.rk{order:0}
+.mg-text h5{margin:4cqw 0 0;font-weight:500;font-size:11.5cqw;line-height:1;letter-spacing:-.01em}
+.mg-text h5 em{color:var(--red)}
+.mg-text .rl{width:18cqw;height:.6cqw;background:var(--red);margin:6cqw 0 5cqw;transform-origin:left;animation:rl 4s ease-out infinite}
+@keyframes rl{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.mg-text ul{list-style:none;margin:0;padding:0;display:grid;gap:2.6cqw}
+.mg-text li{font:400 3.8cqw/1.3 Jost,sans-serif;color:var(--soft);padding-left:4cqw;position:relative}
+.mg-text li::before{content:"";position:absolute;left:0;top:1.6cqw;width:1.6cqw;height:1.6cqw;background:var(--ochre)}
+.mg-text li b{font-weight:500;color:var(--ink)}
+.mg-text .tbc{position:absolute;right:8cqw;top:9cqw;font:500 2.8cqw Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:.3cqw dashed var(--red);color:var(--red);padding:1cqw 2cqw}
+/* carousel: slides cycle with square progress bars */
+.mg-car .sl{position:absolute;inset:0;opacity:0}
+.mg-car .pg{position:absolute;left:9cqw;right:9cqw;top:3.6cqw;display:flex;gap:1cqw;z-index:4}
+.mg-car .pg i{flex:1;height:.8cqw;background:rgba(122,31,31,.18)}
+.mg-car .pg i.on{background:var(--red)}
+/* story */
+.mg-story{background:var(--paper)}
+.mg-story img.top{position:absolute;left:0;right:0;top:0;width:100%;height:41%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
+.mg-story .q{position:absolute;left:8cqw;right:8cqw;top:44%}
+.mg-story .q b{display:block;font-weight:500;font-size:8.2cqw;line-height:1.05;margin-top:2.4cqw}
+.mg-story .poll{position:absolute;left:12cqw;right:12cqw;bottom:20%;background:#fff;border-radius:4cqw;padding:3.4cqw;text-align:center;font-family:-apple-system,"Segoe UI",sans-serif;color:#111}
+.mg-story .poll p{margin:0 0 2.4cqw;font-weight:700;font-size:4.6cqw}
+.mg-story .poll div{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.mg-story .poll span{border:.4cqw solid #ddd;border-radius:99px;padding:2cqw 1cqw;font-weight:700;font-size:4cqw;white-space:nowrap}
+.mg-story .count{position:absolute;left:12cqw;right:12cqw;bottom:20%;background:var(--red);color:var(--paper);border-radius:4cqw;padding:4cqw;text-align:center;font-family:-apple-system,"Segoe UI",sans-serif}
+.mg-story .count small{display:block;font-size:3.4cqw;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.mg-story .count b{display:block;font-size:7cqw;font-weight:700;margin-top:1cqw;letter-spacing:.04em;white-space:nowrap}
+/* sections */
+main section{padding:64px 0 8px}
+h2.sec{font-size:clamp(34px,4.6vw,56px);line-height:1.02;margin:12px 0 12px}
+.lede{color:var(--muted);max-width:760px;margin:0 0 28px;font-size:20px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.lg{display:inline-flex;align-items:center;gap:8px;font:500 13.5px Jost,sans-serif;border:1px solid var(--line);padding:6px 12px 6px 8px}
+.dot{width:12px;height:12px;background:var(--tc)}
+.t-reel{--tc:var(--red)}.t-feed{--tc:var(--slate)}.t-shop{--tc:var(--ochre)}.t-story{--tc:var(--sage)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .t-reel{--tc:#C25B4A}:root:not([data-theme="light"]) .t-feed{--tc:#7D93AA}}
+:root[data-theme="dark"] .t-reel{--tc:#C25B4A}:root[data-theme="dark"] .t-feed{--tc:#7D93AA}
+.wtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.wt{font:inherit;text-align:left;cursor:pointer;background:var(--bg);border:1px solid var(--line);padding:12px 14px;color:var(--text)}
+.wt small{display:block;font:500 11px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wt b{display:block;font-weight:500;font-size:21px;line-height:1.15;margin:3px 0 8px}
+.wt .ds{display:flex;gap:4px}.wt .ds i{width:9px;height:9px;background:var(--tc)}
+.wt[aria-selected="true"]{background:var(--deep);border-color:var(--deep);color:#F2EBDC}
+.wt[aria-selected="true"] small{color:#D9CBB0}
+.wt[aria-selected="true"] .ds i{outline:1.5px solid #F2EBDC}
+@media (max-width:760px){.wtabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 18px;padding:0 16px 4px;scrollbar-width:none}.wt{flex:none;width:156px;scroll-snap-align:start}}
+.wkhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:6px 0 14px}
+.wkhead h3{font-size:clamp(28px,3.4vw,38px)}
+.wkhead span{color:var(--muted);font:500 14px Jost,sans-serif}
+.strip7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:24px}
+.dc{border:1px solid var(--line);padding:8px;min-height:96px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.dc.out{opacity:.4}
+.dc .d{font:500 11px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1}
+.dc .d b{display:block;font:500 24px "EB Garamond",serif;letter-spacing:0;color:var(--text);margin-top:3px;font-variant-numeric:lining-nums}
+.ev{display:block;text-decoration:none;border-left:3px solid var(--tc);background:var(--card);padding:5px 7px;font:500 12px/1.2 Jost,sans-serif;overflow-wrap:anywhere}
+.ev:hover{outline:1px solid var(--tc)}
+.ev em{display:block;font-style:normal;font-weight:400;color:var(--muted);font-size:11px}
+@media (max-width:760px){.strip7{gap:4px}.dc{min-height:64px;padding:6px 3px;align-items:center;text-align:center}.dc .d{font-size:9.5px}.dc .d b{font-size:19px}.ev{width:12px;height:12px;padding:0;border:0;background:var(--tc);font-size:0}.ev em{display:none}}
+.panel[hidden]{display:none}
+.wknav{display:flex;justify-content:space-between;gap:10px;margin:8px 0 0}
+.wknav button{font:500 14px Jost,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:10px 18px}
+.wknav button[disabled]{opacity:.35;cursor:default}
+/* post cards */
+.post{display:grid;grid-template-columns:300px minmax(0,1fr);gap:30px;background:var(--card);border-top:2px solid var(--tc);padding:22px;margin-bottom:20px;scroll-margin-top:16px}
+.post>*{min-width:0}
+@media (max-width:820px){.post{grid-template-columns:minmax(0,1fr);gap:18px}.post .media{width:min(300px,100%);margin:0 auto}}
+.fmt{margin-top:8px;font:500 12.5px Jost,sans-serif;color:var(--muted);text-align:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.type{font:500 11.5px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--tc);color:#FAF6EE;padding:5px 10px}
+.t-shop .type,.t-story .type{color:#1A1916}
+.when{font:500 14px Jost,sans-serif;color:var(--muted)}
+.flag{font:500 12px Jost,sans-serif;color:var(--accent);border:1px dashed var(--accent);padding:3px 9px}
+.post h4{font-size:34px;line-height:1.05;margin:6px 0 14px}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.slot{border:1px solid var(--line);padding:5px 10px;font:400 13px Jost,sans-serif;background:var(--bg)}
+.slot b{font-weight:600}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{font:500 13px Jost,sans-serif;border:1px solid var(--line);border-bottom:0;background:transparent;color:var(--muted);padding:7px 13px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--text)}
+.cap{position:relative;background:var(--bg);border:1px solid var(--line);padding:14px 78px 14px 16px;white-space:pre-wrap;font-size:17px;line-height:1.45;min-height:120px;overflow-wrap:anywhere}
+.copy{position:absolute;top:8px;right:8px;font:500 12px Jost,sans-serif;border:0;background:var(--deep);color:#F2EBDC;padding:6px 12px;cursor:pointer}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;font:400 14px/1.45 Jost,sans-serif}
+.uses div{border-left:3px solid var(--tc);padding:2px 0 2px 10px;color:var(--muted)}
+.uses b{color:var(--text);display:block;font-weight:500}
+/* feedback */
+.fb{margin-top:18px;border:1px solid var(--line);border-left:4px solid var(--red);padding:14px 16px;background:var(--bg);display:grid;gap:10px;font-family:Jost,sans-serif}
+.fbh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.fbh b{font-weight:500;font-size:15px}.fbs{font-size:13px;color:var(--muted)}
+.fbb{display:flex;gap:6px;flex-wrap:wrap}
+.fbv{font:500 14px Jost,sans-serif;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.fbv[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#fff}
+.fbv.ok[aria-pressed="true"]{background:#4F6B3A;border-color:#4F6B3A}
+.fb textarea{font:400 15px Jost,sans-serif;width:100%;border:1px solid var(--line);padding:10px 12px;background:var(--card);color:var(--text);resize:vertical;min-height:70px}
+.fbr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fbsave{font:500 14px Jost,sans-serif;padding:9px 18px;border:0;background:var(--red);color:#FAF6EE;cursor:pointer}
+.fbsave:disabled{opacity:.5;cursor:default}
+.fb :focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.fbl{display:grid;gap:8px}.fbl:empty{display:none}
+.fbi{background:var(--card);padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+.fbi .h{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.fbi .st{font-weight:500;color:var(--slate)}.fbi .st.done{color:#4F6B3A}
+.fbi .rep{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+#feedback .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+#feedback .sum div{border:1px solid var(--line);padding:14px 16px}
+#feedback .sum b{display:block;font-size:38px;font-weight:500;line-height:1;font-variant-numeric:lining-nums}
+#feedback .sum span{font:400 13.5px Jost,sans-serif;color:var(--muted)}
+#fbout{display:grid;gap:10px;margin-top:6px}
+#fbout pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:14px;font:400 14px Jost,sans-serif;margin:0;max-height:320px;overflow:auto}
+/* options, rules, pictures, to confirm */
+.tiers,.rules,.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.tier,.rule,.next>div{border:1px solid var(--line);padding:20px 22px;background:var(--bg)}
+.tier.v{border-top:3px solid var(--red)}
+.tier .tg{font:500 11.5px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tier h3,.rule b,.next b{display:block;font-weight:500;font-size:24px;line-height:1.15;margin:8px 0 6px}
+.tier ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px;font:400 15px/1.45 Jost,sans-serif;color:var(--soft)}
+:root[data-theme="dark"] .tier ul{color:var(--muted)}
+.tier li{display:flex;gap:10px}.tier li::before{content:"";flex:none;width:7px;height:7px;margin-top:7px;background:var(--ochre)}
+.rule p,.next p{margin:0;color:var(--muted);font:400 15px/1.5 Jost,sans-serif}
+.vwhy{border-left:4px solid var(--ochre);background:var(--card);padding:16px 18px;margin:0 0 16px;max-width:820px}
+.vwhy b{display:block;font-weight:500;font-size:21px}.vwhy p{margin:4px 0 0;font:400 15px/1.5 Jost,sans-serif;color:var(--muted)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+.pic{background:var(--card);min-width:0}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pic div{padding:10px 12px;font:400 12.5px/1.4 Jost,sans-serif;color:var(--muted)}
+.pic b{display:block;color:var(--text);font:500 italic 16px/1.2 "EB Garamond",serif;margin-bottom:3px}
+.note{border-left:4px solid var(--red);background:var(--card);padding:16px 18px;margin:18px 0;font:400 15px/1.5 Jost,sans-serif}
+footer{margin-top:70px;background:var(--deep);color:#E9DFCB}
+footer .wrap{display:flex;align-items:center;gap:14px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap;font:400 14px Jost,sans-serif}
+footer img{width:40px;height:40px}
+@media (max-width:560px){.post{padding:14px}.post h4{font-size:28px}.cap{padding:44px 14px 14px}.uses{grid-template-columns:minmax(0,1fr)}#feedback .sum{gap:8px}#feedback .sum div{padding:10px}#feedback .sum b{font-size:30px}body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.mg-reel .bt:first-of-type{opacity:1}}
+</style>
+<style id="beats"></style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><img src="/social/assets/emblem-dark.svg" alt="The Charlie Rogers emblem"><div class="wm">Charlie Rogers<small>Social plan · December 2026 · draft for Brian</small></div><div class="thm" role="group" aria-label="Colour mode"><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></div></header>
+
+<div class="hero"><div class="wrap hgrid">
+  <div>
+    <span class="rh">A proposed month · 1 December 2026 to 1 January 2027</span>
+    <h1>A December<br><em>on Tyneside.</em></h1>
+    <p class="lead">Charlie's snow scenes, the story of the man who raced the bulldozers, and gentle reminders that the book, the prints and the cards make good Christmas presents. Every fact comes from the book or the website, and every painting is Charlie's own.</p>
+    <div class="plat"><span>Facebook</span><span>Instagram</span><span class="opt">TikTok, if wanted</span></div>
+    <div class="hstats">
+      <div><b>14<i>+3</i></b><span>posts<br>and stories</span></div>
+      <div><b>5</b><span>reels, including<br>a Step Inside teaser</span></div>
+      <div><b>4</b><span>shop posts,<br>before Christmas</span></div>
+      <div><b>5</b><span>weeks, with<br>a quiet Christmas</span></div>
+    </div>
+    <div class="hcta"><a class="btn" href="#month">See the month</a><a class="btn ghost" href="#rules">How it works</a></div>
+  </div>
+  <div class="phone" id="phone"><div class="body"><div class="scr"><div class="feed" id="feed" tabindex="0" aria-label="December as it would appear on Instagram. Scroll inside the phone to move through the posts."></div><i class="island"></i><div class="sbar"><span>9:41</span><span>●●●</span></div><div class="ig fixed" style="--igt:14cqw;--ign:10cqw"><div class="nav" id="fnav"></div></div></div></div>
+    <div class="tagp" id="tagp"><em></em><b></b><span></span></div><div class="fhint"><b id="fcount">1 / 1</b>Scroll inside the phone</div></div>
+</div></div>
+
+<main class="wrap">
+<section id="month">
+  <span class="rh">The month</span>
+  <h2 class="sec">December, week by week</h2>
+  <p class="lede">Pick a week to see its days and every post in it: a moving preview, the posting times, and captions ready to paste. Three posts most weeks and a story or two, with a quieter week between Christmas and New Year.</p>
+  <div class="legend">
+    <span class="lg t-reel"><i class="dot"></i>Painting reel</span>
+    <span class="lg t-feed"><i class="dot"></i>Story and paintings</span>
+    <span class="lg t-shop"><i class="dot"></i>Shop and gallery</span>
+    <span class="lg t-story"><i class="dot"></i>Story with a poll</span>
+  </div>
+  <div class="wtabs" role="tablist" id="wtabs"></div>
+  <div id="panels"></div>
+</section>
+
+<section id="feedback">
+  <span class="rh">Your feedback</span>
+  <h2 class="sec">Tell us what to change</h2>
+  <p class="lede">Every post has a feedback box under its captions. Mark it as good, or say exactly what you would change, down to the word. Your notes come straight to Tom to be worked on, and the reply shows on the post once it is done.</p>
+  <div class="sum"><div><b id="fbOk">0</b><span>posts marked good</span></div><div><b id="fbCh">0</b><span>posts with changes</span></div><div><b id="fbTodo">0</b><span>posts still to look at</span></div></div>
+  <div id="fbmonth"></div>
+  <div id="fbout" hidden><p class="lede" style="margin:0;font-size:17px">This copy of the page cannot send notes by itself, so your notes are kept on this device. Copy them and send them to Tom.</p><pre id="fbtext"></pre><div class="fbr"><button class="fbsave" id="fbcopy" type="button">Copy my notes</button><span class="fbs" id="fbcopied"></span></div></div>
+</section>
+
+<section id="options">
+  <span class="rh">An option</span>
+  <h2 class="sec">With or without a voice</h2>
+  <p class="lede">The plan works either way. The four painting reels are all filmed in one 3D gallery, so the month builds a recognisable series, with several close-ups of every painting. The fifth is the Step Inside teaser. They can all run with words on screen only, or with a short narration read over the top.</p>
+  <div class="vwhy"><b>Why a voice helps</b><p>Most people scroll past a reel rather than stop to read it, but they will listen to one. A voice tells Charlie's story while the painting moves, so more people watch to the end, and a reel that holds people longer is shown to more people by Facebook and Instagram.</p></div>
+  <div class="tiers">
+    <div class="tier"><span class="tg">As planned</span><h3>Words on screen</h3><ul><li>The words appear over the painting, a line at a time</li><li>Gentle music from the platform's own library, added when posting</li><li>Nothing extra to record</li></ul></div>
+    <div class="tier v"><span class="tg">With a voice</span><h3>Charlie's story, read aloud</h3><ul><li>Brian reads the words himself: a quiet room and a phone is enough</li><li>Or a warm, natural AI voice chosen from a short list of samples</li><li>Or Brian's own voice recreated with AI, so later reels need no recording. Totally up to him: only with his consent, and he can say no or change his mind at any time</li></ul></div>
+  </div>
+</section>
+
+<section id="rules">
+  <span class="rh">Ground rules</span>
+  <h2 class="sec">How the month works</h2>
+  <div class="rules">
+    <div class="rule"><b>Charlie first, shop second</b><p>Most posts are simply Charlie's paintings and his story. The shop posts sit between them, four in the run up to Christmas, and none after it.</p></div>
+    <div class="rule"><b>Facts from the book and the site</b><p>Every line about Charlie comes from Pursued by Bulldozers or charlierogers.art, and each post shows where. Nothing is made up, and anything still uncertain is marked to confirm.</p></div>
+    <div class="rule"><b>Snow for December</b><p>Charlie painted snow in blue, grey, lilac and yellow ochre. Four of his snow scenes carry the month, three of them on the Christmas cards.</p></div>
+    <div class="rule"><b>One gallery, every month</b><p>The painting reels visit the same 3D gallery, a few pictures at a time, with close-ups from different directions. From January a new reel can hang different paintings in the same room. The paintings themselves are never altered; only the camera moves.</p></div>
+    <div class="rule"><b>Every picture credited</b><p>All paintings and sketches are © Charles Rogers Junior, credited on every post. Photographs of the book, the prints and the gallery are Brian's own.</p></div>
+    <div class="rule"><b>Nothing hidden behind the buttons</b><p>Every reel keeps its words inside the area Instagram, Facebook and TikTok leave clear: below the top bar, above the caption and clear of the like and share buttons on the right. The words also stay inside the 4:5 crop used when a reel shows in the feed and on the profile grid.</p></div>
+    <div class="rule"><b>When posts go out</b><p>Facebook at midday, Instagram at half past twelve, stories at five. Reels also go to TikTok if Brian wants an account there. All times UK.</p></div>
+  </div>
+</section>
+
+<section id="pictures">
+  <span class="rh">The pictures</span>
+  <h2 class="sec">What the month uses</h2>
+  <p class="lede">Charlie's paintings and Brian's photographs, all already on the website. The previews on this page are compressed copies; the posts themselves use the full size files.</p>
+  <div class="lib" id="lib"></div>
+</section>
+
+<section>
+  <span class="rh">Before it goes out</span>
+  <h2 class="sec">Still to confirm</h2>
+  <div class="next" id="tbc"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><img src="/social/assets/emblem-dark.svg" alt=""><span>Prepared by Tom for Brian Rankin · a draft plan, not yet approved · 30 November 2026 · all paintings © Charles Rogers Junior</span></div></footer>
+
+<script>
+const IC={heart:'<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>',chat:'<path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.6 20.4l1.3-4.4A8.4 8.4 0 1 1 20.5 11.6z"/>',send:'<path d="M21 3 10.2 13.8M21 3l-6.8 18-4-7.2L3 9.8z"/>',dots:'<circle cx="12" cy="5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="12" cy="19" r="1.1" fill="currentColor"/>',cam:'<rect x="3" y="6.5" width="18" height="13" rx="3.5"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/>',home:'<path d="M4 10.5 12 4l8 6.5V20h-5.2v-5.5H9.2V20H4z"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/>',reels:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M3.5 8.5h17M9 3.5l2.6 5M14.5 3.5l2.6 5M10.5 12v5.2l4.4-2.6z"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',save:'<path d="M6 3.5h12v17l-6-4.6-6 4.6z"/>',plus:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>'};
+const ic=n=>`<i><svg viewBox="0 0 24 24">${IC[n]}</svg></i>`;
+const HANDLE='charlierogersart';
+const SIG='<div class="sig"><img src="/social/assets/emblem-dark.svg" alt=""><b>Charlie Rogers</b><span>CHARLIEROGERS.ART</span></div>';
+const A=f=>`/social/assets/${f}.jpg`;
+// beat timing for reels: each beat 3.6s, end card 4s, generated keyframes per beat count
+const BEAT=3.6,ENDT=4.2,beatCSS=new Set();
+function reel(img,beats,end,o={}){const n=beats.length,T=n*BEAT+ENDT,key='b'+n;
+ if(!beatCSS.has(n)){beatCSS.add(n);const s=BEAT/T*100,e=ENDT/T*100;
+  document.getElementById('beats').textContent+=`@keyframes ${key}{0%{opacity:0;transform:translateY(3cqw)}${(s*.12).toFixed(2)}%{opacity:1;transform:none}${(s*.88).toFixed(2)}%{opacity:1;transform:none}${s.toFixed(2)}%,100%{opacity:0;transform:translateY(-2cqw)}}@keyframes e${n}{0%,${(100-e).toFixed(2)}%{opacity:0}${(100-e+e*.15).toFixed(2)}%,${(100-e*.08).toFixed(2)}%{opacity:1}100%{opacity:0}}`}
+ return `<div class="mg mg-reel" style="--kx:${o.kx||'-4%'}"><img class="kb" src="${A(img)}" alt="" style="object-position:${o.op||'50% 50%'}"><div class="scrim"></div>${beats.map((b,i)=>`<div class="bt${b[2]?' q':''}" style="animation:${key} ${T}s ${i*BEAT}s infinite both"><span class="rk">${b[0]}</span><b>${b[1]}</b></div>`).join('')}<div class="end" style="animation:e${n} ${T}s infinite both"><img src="/social/assets/emblem-dark.svg" alt=""><b>${end[0]}</b><i>${end[1]}</i><u></u><span>charlierogers.art</span></div></div>`}
+const mount=(img,rk,title,meta,o={})=>`<div class="mg mg-mount" style="--ar:${o.ar||'4/3'}"><span class="rk">${rk}</span>${o.tag?`<span class="tg">${o.tag}</span>`:''}<div class="mat"><img src="${A(img)}" alt=""></div><div class="lab"><b>${title}</b><span>${meta}</span></div>${SIG}</div>`;
+const photo=(img,rk,head,sub,op)=>`<div class="mg mg-photo" style="--op:${op||'50% 40%'}"><img class="full" src="${A(img)}" alt=""><div class="band"><span class="rk">${rk}</span><b>${head}</b><span>${sub}</span></div>${SIG}</div>`;
+const text=(rk,head,items,tbc)=>`<div class="mg mg-text"><span class="rk">${rk}</span>${tbc?`<span class="tbc">${tbc}</span>`:''}<h5>${head}</h5><div class="rl"></div><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>${SIG}</div>`;
+function car(slides,per=3.6){const n=slides.length,T=n*per,s=100/n;const key='c'+n;
+ if(!beatCSS.has('c'+n)){beatCSS.add('c'+n);document.getElementById('beats').textContent+=`@keyframes ${key}{0%{opacity:0}${(s*.08).toFixed(2)}%,${(s*.95).toFixed(2)}%{opacity:1}${s.toFixed(2)}%,100%{opacity:0}}`}
+ return `<div class="mg mg-car">${slides.map((h,i)=>`<div class="sl" style="animation:${key} ${T}s ${i*per}s infinite both">${h}<div class="pg">${slides.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div></div>`).join('')}</div>`}
+const story=(img,rk,q,poll,count)=>`<div class="mg mg-story"><img class="top" src="${A(img)}" alt=""><div class="q"><span class="rk">${rk}</span><b>${q}</b></div>${count?`<div class="count"><small>${count[0]}</small><b>${count[1]}</b></div>`:`<div class="poll"><p>${poll[0]}</p><div><span>${poll[1]}</span><span>${poll[2]}</span></div></div>`}</div>`;
+
+const ORDER=`Order online at charlierogers.art/shop, or through Come View My Art Gallery, 122 Sheriffs Highway, Gateshead NE9 5SD: call 07742 749906, email briart4444@hotmail.com, or call in, Monday to Saturday, 10am to 5pm.`;
+const CR='All paintings © Charles Rogers Junior.';
+const TAGS='#CharlieRogers #Gateshead #Tyneside #NorthEastArt #PursuedByBulldozers';
+const FB=[['Facebook','12:00']],IG=[['Instagram','12:30']],STO=[['Facebook story','17:00'],['Instagram story','17:00']];
+const P=[
+ {id:'p1',date:'2026-12-01',type:'reel',title:'He raced the bulldozers',fmt:'Reel 9:16, about 29 s',ratio:'r916',
+  mg:reel('back-cotfield',[['Gateshead, 1964','A footballer hurts his knee in a cup tie.'],['Signed off for a week','He sits at his aunt\'s window on Bensham Road,'],['Five or six mornings','and paints the back lane opposite.'],['Back Cotfield Street','Soon after, the street was demolished.'],['Charlie Rogers','"I feel I have spent much of my career being pursued by bulldozers."',1]],['Charlie Rogers','1930 to 2020. The painter who raced the bulldozers.'],{op:'50% 30%',kx:'0%'}),
+  slots:[...FB,['Instagram reel','12:30'],['TikTok','19:00 if wanted']],
+  uses:[['The paintings','Back Cotfield Street, pen and wash, photographed from the original; the catalogue on the site dates it November 1964, from Brian. Then Bensham Road, Gateshead, 1970, on the end wall, the road his aunt\'s window looked out from.'],['The story','The knee injury, Aunt Violet\'s window at 262 Bensham Road, and the demolition: the book and the site\'s story page.'],['The quote','Charlie\'s own line, the title of the book.'],['Why first','It is the story everything else hangs on, so the month opens with it.']],
+  cap:{fb:`In 1964 a Gateshead footballer called Charlie Rogers took a blow to his knee in a cup tie for Kibblesworth Colliery Welfare. His doctor signed him off for a week.\n\nHe spent it at his Aunt Violet's, at 262 Bensham Road, looking out of her front window at the back lane opposite. Over five or six mornings he painted it in pen and wash, and called it Back Cotfield Street. Cotfield Street was demolished soon after.\n\nFor the next 56 years he painted the pubs, terraces, corner shops and back lanes of Tyneside, often just days or weeks before they came down. "I feel I have spent much of my career being pursued by bulldozers," he wrote.\n\nThis December we will be sharing some of his paintings here. Did you know Cotfield Street? Tell us in the comments.\n\ncharlierogers.art\n\n${CR}`,
+       ig:`1964. A footballer hurts his knee, sits at his aunt's window on Bensham Road, and paints the back lane opposite. Cotfield Street was demolished soon after.\n\n"I feel I have spent much of my career being pursued by bulldozers." Charlie Rogers, 1930 to 2020.\n\nMore at charlierogers.art, link in bio. ${CR}\n\n${TAGS}`}},
+ {id:'s1',date:'2026-12-02',type:'story',title:'Do you remember Cotfield Street?',fmt:'Story 9:16, poll sticker',ratio:'r916',
+  mg:story('cotfield','Bensham, Gateshead','Do you remember Cotfield Street?',['Did you know it?','Yes','No']),
+  slots:STO,
+  uses:[['The painting','Cotfield Street, Bensham, Gateshead-on-Tyne, watercolour: Taits corner shop and the terrace running uphill.'],['Why a poll','Follows yesterday\'s reel and invites memories. Replies are worth keeping: they are the kind of first-hand detail Brian has been gathering.']],
+  cap:{fb:`(Story. Poll sticker: "Did you know it?" Yes / No. Add a link sticker to charlierogers.art.)`,ig:`(Story. Poll sticker: "Did you know it?" Yes / No. Add a link sticker to charlierogers.art.)`}},
+ {id:'p2',date:'2026-12-03',type:'shop',title:'The special edition of the book',fmt:'Feed 4:5 carousel, 4 slides',ratio:'r45',
+  mg:car([photo('book-display','A Christmas present','Pursued by Bulldozers','The special edition, exclusive to charlierogers.art','50% 55%'),photo('book-table','The book','The story of Charlie and his paintings','Compiled by Brian Rankin. Littlecroft Publishing, 2025','50% 50%'),text('Limited to 100 copies','Signed and <em>embossed.</em>',['<b>Embossed</b> with the Charlie Rogers logo','<b>Signed</b> personally by Brian Rankin','<b>£25</b>, only on charlierogers.art']),text('How to order','Online, by <em>phone</em> or in person.',['<b>Online</b> at charlierogers.art/shop','<b>Call</b> 07742 749906','<b>Visit</b> 122 Sheriffs Highway, Gateshead'])]),
+  slots:[...FB,...IG,['Instagram story','12:35']],
+  uses:[['Photographs','Brian\'s own: the Christmas 2026 display box and the book on the studio table.'],['Details','The shop listing: limited to 100 copies, embossed with the logo, signed by Brian, £25.'],['Ordering','The gallery\'s phone, address and hours as published on the site.']],
+  cap:{fb:`Looking for a Christmas present for someone who loves Gateshead and Newcastle?\n\nPursued by Bulldozers tells the story of Charlie Rogers, the self-taught painter who caught the streets, back lanes and characters of Tyneside just before they were lost.\n\nTo celebrate the new website, a special edition of just 100 copies is available, each embossed with the Charlie Rogers logo and signed personally by Brian Rankin. £25, only from charlierogers.art.\n\n${ORDER}`,
+       ig:`A Christmas present for anyone who loves Gateshead and Newcastle. The special edition of Pursued by Bulldozers: 100 copies, embossed with the Charlie Rogers logo and signed by Brian Rankin. £25.\n\nOrder at charlierogers.art/shop, link in bio, or at Come View My Art Gallery, Sheriffs Highway, Gateshead.\n\n${TAGS}`}},
+ {id:'p3',date:'2026-12-05',type:'shop',title:'Come and see the paintings',fmt:'Feed 4:5 photo',ratio:'r45',
+  mg:photo('gallery','Visit the gallery','More than 50 of Charlie\'s paintings, on Sheriffs Highway.','Come View My Art Gallery, 122 Sheriffs Highway, Gateshead NE9 5SD. Monday to Saturday, 10am to 5pm.','50% 35%'),
+  slots:[...FB,...IG],
+  uses:[['Photograph','Brian\'s photograph of the shopfront, as on the gallery page.'],['Words','Brian\'s own text from the site: more than 50 paintings, prearranged talks for groups.'],['Why a Saturday','A weekend nudge to visit in person, and a reminder that orders can go through the gallery.']],
+  flags:['Christmas opening hours'],
+  cap:{fb:`The World of Charlie Rogers Exhibition is on at Come View My Art Gallery in Gateshead. More than 50 of Charlie's paintings are on display, together with the story of his extraordinary life.\n\nPrearranged talks are available for art groups, organisations and single visitors.\n\nThe book, prints and cards can be bought at the gallery too, ready for Christmas.\n\n122 Sheriffs Highway, Gateshead NE9 5SD. Monday to Saturday, 10am to 5pm. 07742 749906.`,
+       ig:`More than 50 of Charlie Rogers' paintings are on show at Come View My Art Gallery, 122 Sheriffs Highway, Gateshead. Monday to Saturday, 10am to 5pm. Talks for groups by arrangement.\n\n${TAGS}`}},
+ {id:'p4',date:'2026-12-08',type:'reel',title:'Snow on Tyneside, in the gallery',fmt:'Reel 9:16, about 45 s',ratio:'r916',
+  mg:'',
+  slots:[...FB,['Instagram reel','12:30'],['TikTok','19:00 if wanted']],
+  uses:[['The paintings','Street Meeting with Snow, Gateshead, 1972; The Monument with Snow, Newcastle-on-Tyne, 1996; St Cuthbert\'s Church, Gateshead-on-Tyne, 1982; and Bensham Road, Gateshead, 1970, on the end wall. All four are Christmas card paintings.'],['The palette','The book on his snow scenes: blue, grey, lilac and yellow ochre.'],['The ending','"Send one this Christmas." Five Charlie Rogers Christmas cards, £10 the pack, with a button to charlierogers.art/shop.'],['Quality','The card artwork is small (Street Meeting is 579 px wide), so the close-ups are as tight as they can go. Better scans would let them go closer.']],
+  flags:['Better scans would help'],
+  cap:{fb:`Snow on Tyneside, as Charlie painted it.\n\nStreet Meeting with Snow, Gateshead, 1972: a brass band and a crowd in caps, a red banner raised. The Monument with Snow, Newcastle-on-Tyne, 1996. St Cuthbert's Church, Gateshead-on-Tyne, 1982. And on the end wall, Bensham Road, Gateshead, 1970.\n\nCharlie painted snow in blue, grey, lilac and yellow ochre. All four are Charlie Rogers Christmas cards this year, more on those on Thursday.\n\ncharlierogers.art/shop\n\n${CR}`,
+       ig:`Snow on Tyneside, as Charlie painted it. Four of his snow scenes, all Christmas cards this year: Street Meeting with Snow, The Monument with Snow, St Cuthbert's Church and Bensham Road.\n\nCards at charlierogers.art/shop. ${CR}\n\n${TAGS} #Snow`}},
+ {id:'p5',date:'2026-12-10',type:'shop',title:'Five Christmas cards',fmt:'Feed 4:5 carousel, 6 slides',ratio:'r45',
+  mg:car([text('Christmas cards','Five cards from <em>Charlie\'s</em> paintings.',['<b>£10</b> for the pack of five','<b>£2.95</b> each, plus postage','<b>A6</b>, stamped with the Charlie Rogers logo']),mount('monument-snow','The cards','The Monument with Snow','Newcastle-on-Tyne, 1996',{ar:'3/2'}),mount('st-cuthberts-snow','The cards','St Cuthbert\'s Church','Gateshead-on-Tyne, 1982',{ar:'3/2'}),mount('card-bensham','The cards','Bensham Road, Gateshead','1970',{ar:'3/2'}),mount('street-meeting-snow','The cards','Street meeting with snow','Gateshead, 1972',{ar:'3/2'}),mount('card-cotfield','The cards','Cotfield Street, Bensham','Gateshead-on-Tyne',{ar:'3/2'})]),
+  slots:[...FB,...IG,['Instagram story','12:35']],
+  uses:[['The cards','The five designs from Brian\'s Christmas card selection, as listed in the shop.'],['Prices','Pack of five £10; single cards £2.95 plus postage; A6. From the shop listing.']],
+  flags:['Card pack stock'],
+  cap:{fb:`This year's Charlie Rogers Christmas cards. Five of his paintings, three of them snow scenes:\n\nThe Monument with Snow, Newcastle-on-Tyne, 1996\nSt Cuthbert's Church, Gateshead-on-Tyne, 1982\nBensham Road, Gateshead, 1970\nStreet meeting with snow, Gateshead, 1972\nCotfield Street, Bensham, Gateshead-on-Tyne\n\nA6, each stamped with the official Charlie Rogers logo. £10 for the pack of five, or £2.95 each plus postage.\n\n${ORDER}\n\n${CR}`,
+       ig:`Five Charlie Rogers Christmas cards. Swipe to see them all. £10 for the pack, or £2.95 each plus postage. Order at charlierogers.art/shop, link in bio.\n\n${CR}\n\n${TAGS} #ChristmasCards`}},
+ {id:'s2',date:'2026-12-11',type:'story',title:'Which would you send?',fmt:'Story 9:16, poll sticker',ratio:'r916',
+  mg:story('monument-snow','Christmas cards','Which would you send?',['Pick one','The Monument','St Cuthbert\'s']),
+  slots:STO,
+  uses:[['Paintings','Two of the snow scenes from the card pack.'],['Why','A light, easy tap that keeps the cards in view between feed posts. Add a link sticker to the cards in the shop.']],
+  cap:{fb:`(Story. Poll sticker: "Pick one" The Monument / St Cuthbert's. Link sticker to charlierogers.art/shop.)`,ig:`(Story. Poll sticker: "Pick one" The Monument / St Cuthbert's. Link sticker to charlierogers.art/shop.)`}},
+ {id:'p6',date:'2026-12-12',type:'feed',title:'The Monument with Snow',fmt:'Feed 4:5 single image',ratio:'r45',
+  mg:mount('monument-snow','Newcastle in snow','The Monument with Snow','Newcastle-on-Tyne, 1996 · watercolour',{ar:'3/2'}),
+  slots:[...FB,...IG],
+  uses:[['The painting','The Monument with Snow, Newcastle-on-Tyne, 1996, watercolour. Brian\'s full size scan.'],['Why','A Saturday post that is simply a painting to enjoy, with an easy question for the comments.']],
+  cap:{fb:`The Monument with Snow, Newcastle-on-Tyne, 1996.\n\nGrey's Monument in snow, the curve of Grey Street behind, and small figures crossing the square.\n\nWhat do you remember about the Monument? Tell us in the comments.\n\n${CR}`,
+       ig:`The Monument with Snow, Newcastle-on-Tyne, 1996. Watercolour. ${CR}\n\n${TAGS} #Newcastle #GreysMonument`}},
+ {id:'p7',date:'2026-12-14',type:'reel',title:'The prints',fmt:'Reel 9:16, about 36 s',ratio:'r916',
+  mg:reel('print-mounted',[['The Charlie Rogers Collection','Giclée prints of Charlie\'s paintings.'],['One size','40.6 x 50.8 cm, 16 x 20 inches.'],['Two editions','A standard print, £45.'],['Or','A limited edition of 50, mounted, with a certificate, £120.'],['Every print','Embossed with the Charlie Rogers blind stamp. Delivered free.']],['A print for Christmas','Order at charlierogers.art/shop'],{op:'50% 45%',kx:'-2%'}),
+  slots:[...FB,['Instagram reel','12:30'],['TikTok','19:00 if wanted']],
+  uses:[['The paintings','Bigg Market, Newcastle-on-Tyne, 1975, and The Men on the Seats, 1973, both prints in the shop; then Bensham Road on the end wall.'],['Details','The print editions on the site: size, £45 and £120, edition of 50, blind stamp, free delivery.'],['Why a Monday','Starts the last full ordering week before Christmas.']],
+  flags:['Limited editions sold'],
+  cap:{fb:`The Charlie Rogers Collection: giclée prints of his paintings, all 40.6 x 50.8 cm (16 x 20 inches).\n\nChoose a standard print at £45, or a limited edition of 50, mounted, with a certificate of authenticity, at £120. Every print is embossed with the Charlie Rogers blind stamp and delivered free.\n\nSee them all at charlierogers.art/shop.\n\n${ORDER}\n\n${CR}`,
+       ig:`Prints of Charlie's paintings, 40.6 x 50.8 cm. Standard £45, or a limited edition of 50, mounted with a certificate, £120. Blind stamped, delivered free. Link in bio.\n\n${CR}\n\n${TAGS} #ArtPrints`}},
+ {id:'p8',date:'2026-12-16',type:'feed',title:'Pop, and Bruce the black dog',fmt:'Feed 4:5 carousel, 3 slides',ratio:'r45',
+  mg:car([text('The family in the paintings','<em>Pop</em> and <em>Bruce</em>.',['Charlie\'s father, and his dog','Two faces you will find again and again in his work']),mount('pop','Pop, 1967','Pop','1967 · watercolour',{ar:'4/3'}),mount('men-on-seats','Bruce','The Men on the Seats','1973 · oil',{ar:'4/3'})],4.2),
+  slots:[...FB,...IG],
+  uses:[['Pop','Charlie\'s father Francis, known as Pop, one of his earliest and most repeated subjects. From the book and the catalogue.'],['Bruce','The black dog in The Men on the Seats, who appears across the catalogue long after his death, as a quiet memorial. From the catalogue note.'],['Both','Pop and The Men on the Seats are also prints in the shop, so the post points there gently without selling.']],
+  cap:{fb:`Two faces you will find again and again in Charlie's paintings.\n\nPop was Charlie's father, Francis Rogers, and one of his earliest and most repeated subjects: asleep, reading, or with a bottle of Newcastle Brown Ale at his elbow.\n\nBruce was Charlie's black dog when he was a young man. He turns up across the paintings long after he had gone, as a quiet memorial. Here he is in The Men on the Seats, 1973.\n\nBoth paintings are available as prints at charlierogers.art.\n\n${CR}`,
+       ig:`Pop, Charlie's father, and Bruce, his black dog, who keeps appearing in the paintings long after he had gone. Swipe for both.\n\n${CR}\n\n${TAGS}`}},
+ {id:'s3',date:'2026-12-17',type:'story',title:'Last orders countdown',fmt:'Story 9:16, countdown sticker',ratio:'r916',
+  mg:story('book-display','Christmas','Last orders for Christmas delivery.',null,['Countdown','Date to confirm']),
+  slots:STO,
+  uses:[['Photograph','The Christmas display box of the special edition.'],['Countdown','An Instagram countdown sticker set to the last order date, which Brian and Tom still need to set.']],
+  flags:['Last order date'],
+  cap:{fb:`(Story. Countdown sticker "Last orders for Christmas", ending on the agreed last order date. Link sticker to charlierogers.art/shop.)`,ig:`(Story. Countdown sticker "Last orders for Christmas", ending on the agreed last order date. Link sticker to charlierogers.art/shop.)`}},
+ {id:'p9',date:'2026-12-18',type:'shop',title:'Last orders for Christmas',fmt:'Feed 4:5 single image',ratio:'r45',
+  mg:text('Last orders','Last orders for <em>Christmas.</em>',['<b>The book</b>, special edition, £25','<b>Prints</b>, from £45, delivered free','<b>Cards</b>, £10 for five','<b>Order</b> by [date], or call in to the gallery'],'Date to confirm'),
+  slots:[...FB,...IG],
+  uses:[['Prices','From the shop: book £25, prints from £45 with free delivery, cards £10 for five.'],['The date','The last order date for delivery before Christmas depends on Royal Mail\'s last posting dates and how quickly Brian can send. To agree with Brian.']],
+  flags:['Last order date'],
+  cap:{fb:`Last orders for Christmas.\n\nTo be sure of delivery before Christmas, please order the book, prints and cards by [date]. After that, you can still call in to the gallery and take them home with you.\n\nThe special edition of Pursued by Bulldozers, £25\nPrints of Charlie's paintings, from £45, delivered free\nChristmas cards, £10 for a pack of five\n\n${ORDER}`,
+       ig:`Last orders for Christmas delivery: [date]. The book, prints and cards at charlierogers.art/shop, link in bio, or in person at the gallery on Sheriffs Highway.\n\n${TAGS}`}},
+ {id:'p10',date:'2026-12-22',type:'reel',title:'Where it all began',fmt:'Reel 9:16, about 29 s',ratio:'r916',
+  mg:'',
+  slots:[...FB,['Instagram reel','12:30'],['TikTok','19:00 if wanted']],
+  uses:[['The paintings','Cotfield Street, Bensham, with three close-ups, then Bensham Road, Gateshead, 1970, the painting the website opens with, on the end wall. Back Cotfield Street is left for the first reel, so the two do not repeat.'],['The story','The catalogue note on Bensham Road and Aunt Violet at number 262; around 1,000 works over 56 years, from the book.'],['Why here','A quiet, warm post for the week of Christmas, closing the circle with the first reel.']],
+  flags:['Medium: watercolour or oil on paper'],
+  cap:{fb:`Bensham Road, Gateshead, 1970.\n\nBensham Road ran past the house where it all began. Charlie's Aunt Violet lived at number 262, and it was from her front window that he painted his first picture in 1964. Around 1,000 paintings and drawings followed, across 56 years.\n\nThank you to everyone who has followed along this month.\n\n${CR}`,
+       ig:`Bensham Road, Gateshead, 1970. The road where it all began: from his aunt's window at number 262, Charlie painted his first picture in 1964.\n\n${CR}\n\n${TAGS}`}},
+ {id:'p11',date:'2026-12-25',type:'feed',title:'Happy Christmas',fmt:'Feed 4:5 single image',ratio:'r45',
+  mg:mount('st-cuthberts-snow','Happy Christmas','St Cuthbert\'s Church','Gateshead-on-Tyne, 1982 · oil on board',{ar:'3/2'}),
+  slots:[['Facebook','10:00'],['Instagram','10:00']],
+  uses:[['The painting','St Cuthbert\'s Church, Gateshead-on-Tyne, 1982: a spire across a snowy road under a clear blue sky. One of the cards.'],['Why','A simple greeting. No selling on Christmas Day.']],
+  cap:{fb:`Happy Christmas from everyone at charlierogers.art and Come View My Art Gallery.\n\nSt Cuthbert's Church, Gateshead-on-Tyne, 1982, by Charlie Rogers.\n\n${CR}`,
+       ig:`Happy Christmas. St Cuthbert's Church, Gateshead-on-Tyne, 1982, by Charlie Rogers. ${CR}\n\n${TAGS} #HappyChristmas`}},
+ {id:'p14',date:'2026-12-29',type:'reel',title:'Step inside: a first look',fmt:'Reel 9:16, about 21 s',ratio:'r916',
+  mg:'',
+  slots:[...FB,['Instagram reel','12:30'],['TikTok','19:00 if wanted']],
+  uses:[['The footage','Real footage from the Bensham Road street already built for Step Inside. It opens on Charlie\'s painting exactly as he painted it, then walks sixteen metres up the road past the shops. Nothing was filmed or newly generated for the reel.'],['The tease','Names the next streets: the Third Street back lane, Cotfield Street, the Central Bar and the High Street. No launch date is given; it says coming soon.'],['Labelled honestly','The words "Imagined in 3D from Charlie\'s painting" stay on screen while the street is shown, and the caption says the same.'],['Why here','The quiet week after Christmas, looking ahead to the new year, the day before the three hopes.']],
+  flags:['Brian and Charlie Rogers Junior agree to sharing the 3D street','Happy to say more streets are coming'],
+  cap:{fb:`What if you could walk into one of Charlie's paintings?\n\nThis is Bensham Road, Gateshead, 1970, made into a street you can walk up. It starts exactly as Charlie painted it, then you step inside: the shops, the bay windows, the lamp post and the snow, all taken from his picture.\n\nIt is a first look at Step Inside, a new way to explore the places Charlie painted. More streets are on the way, including the back lane on Third Street, Cotfield Street, the Central Bar and the High Street.\n\nImagined in 3D from Charlie's painting.\n\n${CR}`,
+       ig:`What if you could walk into one of Charlie's paintings? Bensham Road, Gateshead, 1970, imagined in 3D from his picture. A first look at Step Inside, with more streets to come.\n\n${CR}\n\n${TAGS} #StepInside`}},
+ {id:'p12',date:'2026-12-30',type:'feed',title:'What we hope for next',fmt:'Feed 4:5 carousel, 4 slides',ratio:'r45',
+  mg:car([text('Looking ahead','Three hopes for <em>Charlie.</em>',['A trail around Saltwell Park','A permanent exhibition at Saltwell Towers','A retrospective at the Shipley']),mount('saltwell-towers','One','A Charlie Rogers trail','Around Saltwell Park, Gateshead',{ar:'3/2'}),mount('saltwell-towers','Two','A permanent exhibition','At Saltwell Towers. Watercolour, 2017',{ar:'3/2'}),mount('shipley','Three','A retrospective','At the Shipley Art Gallery. Watercolour, 2011',{ar:'3/2'})],4.2),
+  slots:[...FB,...IG],
+  uses:[['The hopes','The three ambitions Brian sets out in the book: a trail around Saltwell Park (in discussion with Gateshead Council), a permanent exhibition at Saltwell Towers, a retrospective at the Shipley.'],['Paintings','Saltwell Towers, 2017, and the Shipley Art Gallery, 2011, both plates in the book. The Shipley plate is small, so a better scan would help.']],
+  flags:['Brian happy to share publicly'],
+  cap:{fb:`As the year ends, three hopes for Charlie Rogers.\n\nA Charlie Rogers trail around Saltwell Park.\nA permanent exhibition at Saltwell Towers.\nA retrospective at the Shipley Art Gallery.\n\nCharlie painted Gateshead for 56 years. These would put his paintings back where they belong, in the places he painted. If you would like to help, or have a Charlie Rogers painting of your own, we would love to hear from you.\n\n${CR}`,
+       ig:`Three hopes for Charlie Rogers in the year ahead: a trail around Saltwell Park, a permanent exhibition at Saltwell Towers, and a retrospective at the Shipley. Swipe through.\n\n${CR}\n\n${TAGS} #SaltwellPark`}},
+ {id:'p13',date:'2027-01-01',type:'feed',title:'Happy New Year',fmt:'Feed 4:5 single image',ratio:'r45',
+  mg:mount('bigg-market','Happy New Year','Bigg Market','Newcastle-on-Tyne, 1975 · watercolour',{ar:'10/7'}),
+  slots:[['Facebook','11:00'],['Instagram','11:00']],
+  uses:[['The painting','Bigg Market, Newcastle-on-Tyne, 1975, watercolour. Brian\'s full size scan; also a print in the shop.'],['The link','The Univision Gallery on the Bigg Market gave Charlie his first exhibition, in March 1965. From the catalogue.']],
+  cap:{fb:`Happy New Year from charlierogers.art.\n\nBigg Market, Newcastle-on-Tyne, 1975. It was a gallery on the Bigg Market, the Univision, that gave Charlie his first exhibition in March 1965.\n\nHere's to more of his paintings being seen in 2027.\n\n${CR}`,
+       ig:`Happy New Year. Bigg Market, Newcastle-on-Tyne, 1975, by Charlie Rogers. ${CR}\n\n${TAGS} #HappyNewYear`}}
+];
+const PICS=[['back-cotfield','Back Cotfield Street','Pen and wash, 1964. Original','p1'],['cotfield','Cotfield Street, Bensham','Watercolour. Brian\'s scan','s1'],['street-meeting-snow','Street Meeting with Snow','Watercolour, 1972. Card artwork','p4 p5'],['monument-snow','The Monument with Snow','Watercolour, 1996. Brian\'s scan','p5 s2 p6'],['st-cuthberts-snow','St Cuthbert\'s Church','Oil on board, 1982. Card artwork','p5 p11'],['card-bensham','Bensham Road (card)','1970. Card artwork','p5'],['bensham-road','Bensham Road, Gateshead','1970. Original','p10'],['pop','Pop','Watercolour, 1967. Brian\'s scan','p8'],['men-on-seats','The Men on the Seats','Oil, 1973. Original','p8'],['saltwell-towers','Saltwell Towers','Watercolour, 2017. Book plate','p12'],['shipley','Shipley Art Gallery','Watercolour, 2011. Book plate, small','p12'],['bigg-market','Bigg Market','Watercolour, 1975. Brian\'s scan','p13'],['book-display','The special edition','Photograph by Brian','p2 s3'],['print-mounted','Limited edition print','Photograph by Brian','p7'],['gallery','Come View My Art Gallery','Photograph by Brian','p3']];
+const TBC=[
+ ['Is this Brian\'s Facebook and Instagram?','The previews use the name charlierogersart. Which accounts already exist, and should a new Instagram be set up for Charlie? TikTok only if Brian wants it.'],
+ ['Last order date for Christmas','Posts on 17 and 18 December need a date. It depends on Royal Mail\'s last posting dates and how quickly Brian can send orders out.'],
+ ['Gallery opening over Christmas','The gallery post and the last orders post say Monday to Saturday, 10am to 5pm. Any Christmas or New Year closures should be added.'],
+ ['Ordering online','The captions point to charlierogers.art/shop as well as the gallery. That suits whether the shop is taking orders online or by email, but the wording can be changed to gallery only.'],
+ ['Stock','How many special edition books and limited edition prints are left, and how many card packs were printed. A low number is worth saying in the last orders post.'],
+ ['Sharing the three hopes','The 30 December post shares Brian\'s ambitions from the book, including the trail in discussion with Gateshead Council. Is he happy for them to be public on social media?'],
+ ['A fact to check','Whether Bensham Road, 1970 is watercolour or oil on paper.'],
+ ['The 3D gallery','The reels on 8 and 22 December hang Charlie\'s paintings in an imagined 3D gallery, with close-ups across each one. Is Brian happy for his paintings to be shown this way? The same room could carry a reel each month in 2027.'],
+ ['Sharing Step Inside','The 29 December reel shows the walkable Bensham Road street, imagined in 3D from Charlie\'s painting, and says more streets are coming. It needs Brian and Charlie Rogers Junior to agree before it goes out. If they would rather wait, the post can be dropped and the week still works.']
+];
+const VID={};
+const GAL='An empty gallery built in 3D with his paintings on the walls. Each painting is lit on its own with its label, then the camera comes in for two or three close-ups, each from a different direction, with the story in short lines across the bottom.';
+const LIVE={p1:['Gallery set',GAL+' Back Cotfield Street gets three close-ups, then Bensham Road on the end wall.','/social/gallery#set=raced','p1-gallery.jpg'],
+ p4:['Gallery set',GAL+' Three snow scenes, two close-ups each, ending on the cards and the shop.','/social/gallery#set=snow','p4-gallery.jpg'],
+ p7:['Gallery set',GAL+' Two of the prints, Bigg Market and The Men on the Seats, with the sizes and prices told across the close-ups.','/social/gallery#set=prints','p7-gallery.jpg'],
+ p10:['Gallery set',GAL+' Cotfield Street with three close-ups, then Bensham Road on the end wall.','/social/gallery#set=began','p10-gallery.jpg'],
+ p14:['Step inside','Charlie\'s painting opens out into the 3D street; the camera turns to the man in the doorway, looks up the road, and a snowstorm clears to the next streets.','/social/teaser','p14-live.jpg']};
+P.forEach(p=>{const v=LIVE[p.id];if(!v)return;p.mg=`<a class="live" href="${v[2]}" target="_blank" rel="noopener"><img src="/social/preview/${v[3]}" alt=""><span>Play the live preview</span></a>`;p.fmt=p.fmt.replace(/about ([0-9]+) s/,'about $1 s, '+v[0].toLowerCase()+' style');p.uses.unshift(['Style: '+v[0],v[1]+' It plays live from the 3D set, so nothing is rendered until the reel is approved.']);});
+P.forEach(p=>{const v=VID[p.id];if(!v)return;p.mg=`<video src="/social/preview/${p.id}.mp4" muted loop playsinline autoplay preload="metadata"></video>`;p.fmt=p.fmt.replace(/about [0-9]+ s/,'rendered, '+v[0].toLowerCase()+' style');p.uses.unshift(['Style: '+v[0],v[1]+' Full size 1080 x 1920 file in the project folder, silent, ready for music from the platform\'s library.'])});
+const TL={reel:'Painting reel',feed:'Story and paintings',shop:'Shop and gallery',story:'Story'};
+const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const WEEKS=[['2026-11-30','Pursued by bulldozers','The story, the book, the gallery'],['2026-12-07','Snow on Tyneside','Snow scenes and the Christmas cards'],['2026-12-14','Last orders','The prints, the family, last orders'],['2026-12-21','Christmas','Where it began, and a quiet Christmas'],['2026-12-28','Into 2027','A first look at Step Inside, hopes for Charlie, and a new year']];
+const addD=(iso,n)=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const short=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const wtabs=document.getElementById('wtabs'),panels=document.getElementById('panels');
+const cap1=p=>(p.cap.ig||'').split('\n')[0];
+function postHTML(p){const inner=p.mg;let m;
+ if(p.ratio==='r45')m=`<div class="igf"><div class="h"><b class="av"></b><div>${HANDLE}<small>Charlie Rogers</small></div><span class="dots">···</span></div><div class="frame r45">${inner}</div><div class="a">${ic('heart')}${ic('chat')}${ic('send')}${ic('save')}</div><div class="c"><b>${HANDLE}</b> ${cap1(p)}</div></div>`;
+ else if(p.type==='story')m=`<div class="frame r916">${inner}<div class="ig st"><div class="bars"><b class="on"></b><b></b></div><div class="hd"><b class="av"></b>${HANDLE} <em>2h</em>${ic('x')}</div><div class="rp"><span>Send message</span>${ic('heart')}${ic('send')}</div></div></div>`;
+ else m=`<div class="frame r916">${inner}<div class="ig" style="--igb:6cqw"><div class="top"><span>Reels</span>${ic('cam')}</div><div class="rail">${ic('heart')}${ic('chat')}${ic('send')}${ic('dots')}</div><div class="who"><div class="u"><b class="av"></b>${HANDLE}<span class="f">Follow</span></div><p>${cap1(p)}</p></div></div></div>`;
+ return `<article class="post t-${p.type}" id="${p.id}"><div class="media">${m}<div class="fmt">${p.fmt}</div></div>
+ <div><div class="meta"><span class="type">${TL[p.type]}</span><span class="when">${fmtD(p.date)}</span>${VID[p.id]?`<span class="style">${VID[p.id][0]} style</span>`:''}${(p.flags||[]).map(f=>`<span class="flag">To confirm: ${f}</span>`).join('')}</div>
+ <h4>${p.title}</h4><div class="slots">${p.slots.map(s=>`<span class="slot">${s[0]} <b>${s[1]}</b></span>`).join('')}</div>
+ <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-k="fb">Facebook</button><button class="tab" role="tab" aria-selected="false" data-k="ig">Instagram${p.type==='reel'?' and TikTok':''}</button></div>
+ <div class="cap"><button class="copy" type="button">Copy</button><span class="txt"></span></div>
+ <div class="uses">${p.uses.map(u=>`<div><b>${u[0]}</b>${u[1]}</div>`).join('')}</div>${fbHTML(p.id,'Your feedback on this post')}</div></article>`}
+WEEKS.forEach(([mon,name,theme],wi)=>{const sun=addD(mon,6);const ps=P.filter(p=>p.date>=mon&&p.date<=sun);
+ wtabs.insertAdjacentHTML('beforeend',`<button class="wt" role="tab" aria-selected="false" data-w="${wi}"><small>${short(mon)} to ${short(sun)}</small><b>${name}</b><span class="ds">${ps.map(p=>`<i class="t-${p.type}"></i>`).join('')}</span></button>`);
+ const days=[...Array(7)].map((_,k)=>{const iso=addD(mon,k);const dt=new Date(iso+'T12:00:00');const dp=P.filter(p=>p.date===iso);
+  return `<div class="dc ${dt.getMonth()===11||dp.length?'':'out'}"><div class="d">${dt.toLocaleDateString('en-GB',{weekday:'short'})}<b>${dt.getDate()}</b></div>${dp.map(p=>`<a class="ev t-${p.type}" href="#${p.id}" title="${p.title}">${p.title}<em>${TL[p.type]}</em></a>`).join('')}</div>`}).join('');
+ panels.insertAdjacentHTML('beforeend',`<div class="panel" data-w="${wi}" hidden><div class="wkhead"><h3>${name}</h3><span>${theme} · ${ps.length} post${ps.length>1?'s':''}</span></div><div class="strip7">${days}</div>${ps.map(postHTML).join('')}
+ <div class="wknav"><button type="button" data-go="${wi-1}" ${wi?'':'disabled'}>Previous: ${wi?WEEKS[wi-1][1]:'none'}</button><button type="button" data-go="${wi+1}" ${wi<WEEKS.length-1?'':'disabled'}>Next: ${wi<WEEKS.length-1?WEEKS[wi+1][1]:'none'}</button></div></div>`)});
+P.forEach(p=>{const el=document.getElementById(p.id);if(!el)return;const txt=el.querySelector('.txt');txt.textContent=p.cap.fb;
+ el.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{el.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));txt.textContent=p.cap[t.dataset.k]});
+ el.querySelector('.copy').onclick=async e=>{try{await navigator.clipboard.writeText(txt.textContent);e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1400)}catch(_){}}});
+function showWeek(w,scroll){w=Math.max(0,Math.min(WEEKS.length-1,+w||0));
+ wtabs.querySelectorAll('.wt').forEach(b=>b.setAttribute('aria-selected',+b.dataset.w===w));
+ panels.querySelectorAll('.panel').forEach(pn=>pn.hidden=+pn.dataset.w!==w);
+ const t=wtabs.querySelector(`[data-w="${w}"]`);if(wtabs.scrollWidth>wtabs.clientWidth)wtabs.scrollTo({left:t.offsetLeft-16,behavior:'smooth'});
+ if(scroll)document.getElementById('month').scrollIntoView({behavior:'smooth'});
+ try{localStorage.setItem('cr-week',w)}catch(_){}}
+wtabs.onclick=e=>{const b=e.target.closest('.wt');if(b)showWeek(b.dataset.w)};
+panels.onclick=e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)showWeek(b.dataset.go,1)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p"],a[href^="#s"]');if(!a)return;const id=a.getAttribute('href').slice(1);const p=P.find(x=>x.id===id);if(!p)return;const wi=WEEKS.findIndex(([mon])=>p.date>=mon&&p.date<=addD(mon,6));showWeek(wi)});
+let w0=0;try{w0=+(localStorage.getItem('cr-week')||0)}catch(_){}
+showWeek(w0);
+document.getElementById('lib').innerHTML=PICS.map(c=>`<div class="pic"><img src="${A(c[0])}" alt="" loading="lazy"><div><b>${c[1]}</b>${c[2]}<br>Used ${c[3].split(' ').map(id=>{const p=P.find(x=>x.id===id);return p?fmtD(p.date):''}).join(', ')}</div></div>`).join('');
+document.getElementById('tbc').innerHTML=TBC.map(t=>`<div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
+
+// theme toggle
+(()=>{const r=document.documentElement,bs=[...document.querySelectorAll('.thm button')];
+ const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ const paint=()=>bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===cur())));
+ try{const v=localStorage.getItem('cr-theme');if(v)r.dataset.theme=v}catch(_){}
+ bs.forEach(b=>b.onclick=()=>{r.dataset.theme=b.dataset.t;try{localStorage.setItem('cr-theme',b.dataset.t)}catch(_){}paint()});
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint)}catch(_){}paint()})();
+
+// hero feed: the month in date order, as it lands on Instagram
+(()=>{const feed=document.getElementById('feed');if(!feed)return;
+ const phone=document.getElementById('phone'),tag=document.getElementById('tagp'),cnt=document.getElementById('fcount');
+ const FP=P.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ document.getElementById('fnav').innerHTML=`${ic('home')}${ic('search')}${ic('plus')}${ic('reels')}<b class="av"></b>`;
+ const kind=p=>p.type==='story'?'Story':p.ratio==='r45'?'Post':'Reel';
+ const plats=p=>[...new Set(p.slots.map(s=>s[0].split(' ')[0]))].join(', ');
+ feed.innerHTML=FP.map((p,k)=>{
+  if(p.ratio==='r45')return `<section class="fs fp" data-k="${k}"><div class="ph"><b class="av"></b><div>${HANDLE}<small>Charlie Rogers</small></div></div><div class="pm"><div class="frame r45">${p.mg}</div></div><div class="pa">${ic('heart')}${ic('chat')}${ic('send')}${ic('save')}</div><div class="pc"><b>${HANDLE}</b> ${cap1(p)}</div></section>`;
+  if(p.type==='story')return `<section class="fs" data-k="${k}"><div class="med"><div class="frame r916">${p.mg}</div><div class="ig st"><div class="bars"><b class="on"></b><b></b></div><div class="hd"><b class="av"></b>${HANDLE} <em>${fmtD(p.date).split(' ')[0]}</em>${ic('x')}</div></div></div></section>`;
+  return `<section class="fs" data-k="${k}"><div class="med"><div class="frame r916">${p.mg}</div></div><div class="ig" style="--igb:17cqw"><div class="top" style="top:14cqw"><span>Reels</span>${ic('cam')}</div><div class="rail">${ic('heart')}${ic('chat')}${ic('send')}${ic('dots')}</div><div class="who"><div class="u"><b class="av"></b>${HANDLE}<span class="f">Follow</span></div><p>${cap1(p)}</p></div></div></section>`}).join('');
+ let cur=-1,tmr=0,user=false;
+ const show=k=>{if(k===cur)return;cur=k;const p=FP[k];cnt.textContent=`${k+1} / ${FP.length}`;
+  tag.classList.add('hide');clearTimeout(tmr);tmr=setTimeout(()=>{tag.querySelector('em').textContent=`${kind(p)} · ${fmtD(p.date)}`;tag.querySelector('b').textContent=p.title;tag.querySelector('span').textContent=plats(p);tag.classList.remove('hide')},280)};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)show(+e.target.dataset.k)}),{root:feed,threshold:[.6]});
+ feed.querySelectorAll('.fs').forEach(el=>io.observe(el));show(0);
+ const stop=()=>{user=true};['wheel','touchstart','pointerdown','keydown'].forEach(ev=>feed.addEventListener(ev,stop,{passive:true}));
+ const go=k=>{k=Math.max(0,Math.min(FP.length-1,k));feed.scrollTo({top:k*feed.clientHeight,behavior:'smooth'})};
+ let wLock=false,wLast=0,wT=0;
+ feed.addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();const quiet=now-wLast>220;wLast=now;
+  if(wLock&&!quiet)return;if(Math.abs(e.deltaY)<6)return;wLock=true;go(cur+(e.deltaY>0?1:-1));clearTimeout(wT);
+  const rel=()=>{if(performance.now()-wLast>220)wLock=false;else wT=setTimeout(rel,120)};wT=setTimeout(rel,520)},{passive:false});
+ feed.addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+ let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(phone);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(user||!vis||document.hidden)return;feed.scrollTo({top:((cur+1)%FP.length)*feed.clientHeight,behavior:'smooth'})},8000);
+})();
+
+// play only the videos on screen
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}));document.querySelectorAll('video').forEach(v=>io.observe(v))})();
+
+// feedback
+function fbHTML(id,label){return `<div class="fb" data-p="${id}"><div class="fbh"><b>${label}</b><span class="fbs" aria-live="polite"></span></div>${id==='month'?'':`<div class="fbb"><button type="button" class="fbv ok" data-v="ok" aria-pressed="false">Looks good</button><button type="button" class="fbv" data-v="change" aria-pressed="false">Change something</button></div>`}<textarea id="fb-${id}" rows="3" aria-label="${label}" placeholder="${id==='month'?'Anything about the month as a whole: timings, paintings, tone, things to add.':'What would you change? Be as exact as you like, for example the wording of the second line.'}"></textarea><div class="fbr"><button type="button" class="fbsave">Save feedback</button></div><div class="fbl"></div></div>`}
+(()=>{
+ const titleOf=id=>id==='month'?'The month as a whole':(P.find(p=>p.id===id)||{}).title||id;
+ document.getElementById('fbmonth').innerHTML=fbHTML('month','Notes on the whole month');
+ const LK='cr-plan-feedback';let local={};try{local=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
+ const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(local))}catch(e){}};
+ let db=null,user=null,me='',mine={},all={};
+ const boxes=()=>[...document.querySelectorAll('.fb')];
+ function setVerdict(b,v){b.querySelectorAll('.fbv').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));b.dataset.v=v||''}
+ function fillMine(){boxes().forEach(b=>{const r=(db?mine:local)[b.dataset.p];if(!r)return;setVerdict(b,r.verdict);const ta=b.querySelector('textarea');if(document.activeElement!==ta&&!b.dataset.dirty)ta.value=r.note||'';
+  b.querySelector('.fbs').textContent=r.status==='done'?'Done, see the reply below':db?'Saved. Tom will pick this up.':'Saved on this device'})}
+ function summary(){const src=db?mine:local;let ok=0,ch=0;P.forEach(p=>{const r=src[p.id];if(r&&r.verdict==='ok')ok++;else if(r&&(r.verdict==='change'||r.note))ch++});
+  fbOk.textContent=ok;fbCh.textContent=ch;fbTodo.textContent=P.length-ok-ch;
+  if(!db){const lines=Object.entries(local).filter(([,r])=>r.verdict||r.note).map(([id,r])=>`${titleOf(id)}${id!=='month'?' ('+fmtD((P.find(p=>p.id===id)||{}).date||'2026-12-01')+')':''}\n${r.verdict==='ok'?'Looks good':r.verdict==='change'?'Change something':''}${r.note?(r.verdict?': ':'')+r.note:''}`);
+   fbtext.textContent=lines.length?'Charlie Rogers December social plan, my feedback\n\n'+lines.join('\n\n'):'No notes yet. Use the feedback box under each post.'}}
+ async function renderLists(){const ids=[...new Set(Object.values(all).map(r=>r.by).filter(Boolean))];let ps={};try{ps=user?await user.profiles(ids):{}}catch(e){}
+  boxes().forEach(b=>{const l=b.querySelector('.fbl');l.textContent='';Object.values(all).filter(r=>r.post===b.dataset.p&&(r.note||r.verdict)).sort((a,c)=>(a.at||'').localeCompare(c.at||'')).forEach(r=>{
+   const d=document.createElement('div');d.className='fbi';const h=document.createElement('div');h.className='h';
+   const n=document.createElement('b');n.textContent=r.by===me?'You':((ps[r.by]||{}).name||'Someone');const s=document.createElement('span');s.className='st'+(r.status==='done'?' done':'');s.textContent=r.status==='done'?'Done':'With Tom';
+   const w=document.createElement('span');w.textContent=r.at?new Date(r.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';h.append(n,s,w);
+   const body=document.createElement('div');body.textContent=(r.verdict==='ok'?'Looks good':r.verdict==='change'?'Change something':'')+(r.note?(r.verdict?': ':'')+r.note:'');d.append(h,body);
+   if(r.reply){const rp=document.createElement('div');rp.className='rep';const rb=document.createElement('b');rb.textContent='Reply: ';const rt=document.createElement('span');rt.textContent=r.reply;rp.append(rb,rt);d.append(rp)}
+   l.append(d)})})}
+ document.addEventListener('click',e=>{const v=e.target.closest('.fbv');if(v){const b=v.closest('.fb');setVerdict(b,b.dataset.v===v.dataset.v?'':v.dataset.v);b.dataset.dirty='1';if(v.dataset.v==='change')b.querySelector('textarea').focus();return}
+  const s=e.target.closest('.fbsave');if(s&&s.closest('.fb'))save(s.closest('.fb'),s)});
+ document.addEventListener('input',e=>{const b=e.target.closest&&e.target.closest('.fb');if(b){b.dataset.dirty='1';b.querySelector('.fbs').textContent='Not saved yet'}});
+ async function save(b,btn){const id=b.dataset.p,note=b.querySelector('textarea').value.trim(),verdict=b.dataset.v||'';const st=b.querySelector('.fbs');
+  if(!note&&!verdict){st.textContent='Pick an option or write a note first';return}
+  const row={post:id,title:titleOf(id),verdict,note,at:new Date().toISOString(),status:'new',reply:'',month:'2026-12'};
+  if(!db){local[id]=row;saveLocal();delete b.dataset.dirty;fillMine();summary();st.textContent='Saved on this device. Copy your notes below to send them.';return}
+  btn.disabled=true;st.textContent='Saving';
+  try{await db.doc('feedback/'+id+'__'+me).set({...row,by:me});delete b.dataset.dirty;st.textContent='Saved. Tom will pick this up.'}catch(err){st.textContent=err&&err.code==='not_granted'?'You can view this page but not leave feedback. Ask Tom for access.':'Could not save just now. Try again in a moment.'}
+  btn.disabled=false}
+ fbcopy.addEventListener('click',()=>{const txt=fbtext.textContent;try{navigator.clipboard.writeText(txt).then(()=>fbcopied.textContent='Copied',()=>{const r=document.createRange();r.selectNodeContents(fbtext);const s=getSelection();s.removeAllRanges();s.addRange(r);fbcopied.textContent='Selected, press copy'})}catch(e){}});
+ const fallback=()=>{fbout.hidden=false;fillMine();summary()};
+ fillMine();summary();
+ if(!(window.claude&&claude.use)){fallback();return}
+ (async()=>{try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){db=null}
+  if(!db){fallback();return}
+  try{me=String(await user.id()||'')}catch(e){}
+  if(!me){db=null;fallback();return}
+  fbout.hidden=true;
+  db.collection('feedback').onSnapshot(snap=>{all={};mine={};snap.docs.forEach(d=>{const r=d.data()||{};all[d.id]=r;if(r.by===me)mine[r.post]=r});fillMine();summary();renderLists()},()=>{boxes().forEach(b=>b.querySelector('.fbs').textContent='Feedback is offline just now')});
+ })();
+})();
+</script>
+</body></html>
