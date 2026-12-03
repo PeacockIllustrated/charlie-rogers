@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: 'Exhibitions',
   description:
     'Selected exhibitions from the career of Gateshead painter Charlie Rogers, including four showings at the Royal Academy Summer Exhibition.',
+  alternates: { canonical: '/exhibitions' },
 }
 
 // The eyebrow rendered as a real heading carrying the id. The sections here

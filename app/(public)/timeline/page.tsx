@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: 'Timeline',
   description:
     'The life of Charlie Rogers in four chapters, from a Gateshead childhood to the Royal Academy and the campaign for his legacy.',
+  alternates: { canonical: '/timeline' },
 }
 
 const kindOrder: TimelineEventKind[] = ['life', 'work', 'family', 'exhibition']
