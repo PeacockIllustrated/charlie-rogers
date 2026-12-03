@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/Button'
@@ -11,6 +12,12 @@ import { places, placeBySlug } from '@/lib/content/places'
 // The landing page reads like the opening of the book: one painting, the line
 // that names the book, then the race itself. Every claim on this page comes
 // from lib/content, so the numbers cannot drift from the pages they summarise.
+
+// The home page's own address, so Google never treats a tagged or
+// query-string visit as a separate page.
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 function must<T>(v: T | undefined | null, what: string): T {
   if (v === undefined || v === null) throw new Error(`Home page: missing ${what}`)

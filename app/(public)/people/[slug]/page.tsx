@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params
   const person = personBySlug(slug)
   if (!person) return { title: 'Not found' }
-  return { title: person.name, description: person.paragraphs[0] }
+  return { title: person.name, description: person.paragraphs[0], alternates: { canonical: `/people/${person.slug}` } }
 }
 
 export default async function PersonPage({

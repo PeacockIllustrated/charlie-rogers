@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: 'People',
   description:
     'The family, friends and collectors around Charlie Rogers: Ann, Pop, Charlie Junior, Norman Cornish and the people who kept his work together.',
+  alternates: { canonical: '/people' },
 }
 
 function RosterEntry({ person }: { person: Person }) {
