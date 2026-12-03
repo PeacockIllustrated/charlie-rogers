@@ -4,6 +4,7 @@ import { ENQUIRY_COLUMNS, ENQUIRY_STATUS_LABELS, type Enquiry, type EnquiryStatu
 import { cn } from '@/lib/shop/utils'
 import { setEnquiryStatus } from './actions'
 import { enquiryReplyMail, mailtoHref } from '@/lib/shop/mail-templates'
+import { SourceLine, fetchSources } from '@/components/admin/SourceLine'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,6 +41,7 @@ export default async function AdminEnquiriesPage({
   if (filter !== 'all') query = query.eq('status', filter)
   const { data, error } = await query
   const enquiries = (data as Enquiry[] | null) ?? []
+  const sources = await fetchSources(supabase, 'charlie_enquiries', enquiries.map((q) => q.id))
 
   return (
     <div className="space-y-6">
@@ -108,6 +110,8 @@ export default async function AdminEnquiriesPage({
               </div>
 
               <p className="mt-4 border-l-2 border-rule pl-3 font-serif text-body text-ink-soft whitespace-pre-wrap">{q.message}</p>
+
+              <SourceLine row={sources.get(q.id)} />
 
               <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
                 {q.status !== 'closed' && (

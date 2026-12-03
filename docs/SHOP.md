@@ -177,28 +177,50 @@ Before the migration is applied, or on a preview without the service key,
 `SHOP_CHECKOUT` and `SHOP_ORDER_NOTIFY_EMAIL` in the environment are read
 instead. Once the table exists, it wins.
 
-### Adding Stripe
+### Taking card payments (Stripe)
 
-Nothing outside these files needs to change:
+Built on 3 December 2026. The checkout's third mode, "Open, pay by card",
+sends the customer to Stripe's own hosted checkout page (cards, Apple Pay,
+Google Pay) after the order is saved and its stock reserved. No Stripe
+package is used: `lib/shop/stripe.ts` calls the API with fetch, and
+`lib/shop/stripe-signature.ts` checks webhook signatures (tested).
 
-1. `pnpm add stripe`, and set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`.
-2. Add a `stripe` provider in `lib/shop/payments.ts` whose `startPayment`
-   creates a Checkout Session for the order (line items from
-   `charlie_order_items`, `client_reference_id` set to the order id,
-   `success_url` set to `confirmationPath(order)`), stores the session id in
-   `payment_reference`, and returns the session URL. Return `'stripe'` from
-   `getCheckoutMode()` when the stored mode is `stripe`, and add the option to
-   the Settings page.
-3. Add `app/api/stripe/webhook/route.ts`. On `checkout.session.completed`, set
-   the order `paid` and `paid_at` (service role). On
-   `checkout.session.expired`, set it `cancelled`, which returns the stock.
-4. The checkout copy for Stripe is already in
-   `app/(public)/shop/checkout/page.tsx`; check the wording.
+**Whose account.** The money goes to the Stripe account the key belongs to,
+and from there to that account's bank. It must be the gallery's own account,
+in Brian's name, not Tom's. Brian signs up at stripe.com (about ten minutes:
+business details, bank account, identity check).
+
+**Setting it up**, once Brian's account exists:
+
+1. In Brian's Stripe dashboard, Developers, API keys: create a restricted key
+   with write access to Checkout Sessions (nothing else is needed), or use the
+   secret key. Put it in Vercel as `STRIPE_SECRET_KEY` (Production).
+2. Developers, Webhooks, Add endpoint:
+   `https://www.charlierogers.art/api/stripe/webhook`, with the events
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+   `checkout.session.expired` and `checkout.session.async_payment_failed`.
+   Copy its signing secret into Vercel as `STRIPE_WEBHOOK_SECRET`.
+3. Redeploy. Admin, Settings now shows "Card payments can be taken: Yes".
+4. In Settings, set UK postage (0 for free; a card payment needs a fixed
+   total) and choose "Open, pay by card".
+5. Place one real order for a card pack and refund it from the Stripe
+   dashboard, to see the emails and the order move to Paid.
+
+**What happens.** The order is saved as pending and the customer goes to
+Stripe. Paid: the webhook marks it paid and emails both the shop and the
+customer (`notifyPaidOrder`). Back without paying: the confirmation page
+closes the Stripe page and cancels the order, which returns the stock, and
+the basket is kept. Walked away: Stripe expires the page after 30 minutes and
+the webhook cancels the order. Every step only moves a pending order, so a
+webhook delivered twice does nothing the second time.
+
+**Fees.** Stripe's standard UK rate, taken before payout (check
+stripe.com/gb/pricing). No monthly fee.
 
 ### Still to decide
 
 - **UK postage.** Not stated by Brian. Set it at /admin/settings once agreed;
-  Stripe will need a figure.
+  card payments cannot be switched on without it.
 - **Card pack stock.** No print run stated; set to 100 as a placeholder.
 - **Customer receipt email.** Only the shop is emailed today.
 

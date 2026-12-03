@@ -6,6 +6,7 @@ import { formatPence, cn } from '@/lib/shop/utils'
 import { penceToPounds } from '@/lib/shop/product-input'
 import { setOrderPostage, setOrderStatus } from './actions'
 import { StatusButton } from './StatusButton'
+import { SourceLine, fetchSources } from '@/components/admin/SourceLine'
 import { mailtoHref, paymentRequestMail, postedMail } from '@/lib/shop/mail-templates'
 
 const FILTERS: Array<{ value: OrderStatus | 'all'; label: string }> = [
@@ -52,6 +53,8 @@ export default async function AdminOrdersPage({
   if (q) query = query.or(`order_number.ilike.%${q}%,customer_name.ilike.%${q}%,customer_email.ilike.%${q}%`)
   const { data, error } = await query
   const orders = (data as Order[] | null) ?? []
+  // Read on their own, so the list still loads before the sources migration.
+  const sources = await fetchSources(supabase, 'charlie_orders', orders.map((o) => o.id))
 
   return (
     <div className="space-y-6">
@@ -165,6 +168,8 @@ export default async function AdminOrdersPage({
                     ))}
                   </div>
                 </div>
+
+                <SourceLine row={sources.get(o.id)} />
 
                 {(o.status === 'pending' || o.status === 'paid') && (
                   <form action={setOrderPostage} className="mt-4 flex flex-wrap items-end gap-2">

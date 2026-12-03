@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/admin-auth'
 import { poundsToPence } from '@/lib/shop/product-input'
 import { sendTestEmail } from '@/lib/shop/notify'
+import { isStripeConfigured } from '@/lib/shop/stripe'
 
 export interface SettingsState {
   ok?: boolean
@@ -20,7 +21,10 @@ export async function saveShopSettings(_prev: SettingsState, formData: FormData)
   const errors: SettingsState['errors'] = {}
 
   const mode = String(formData.get('checkoutMode') ?? '')
-  if (mode !== 'closed' && mode !== 'manual') errors.checkoutMode = 'Choose whether the checkout is open.'
+  if (mode !== 'closed' && mode !== 'manual' && mode !== 'stripe') errors.checkoutMode = 'Choose whether the checkout is open.'
+  if (mode === 'stripe' && !isStripeConfigured()) {
+    errors.checkoutMode = 'Card payments need the Stripe keys set in the hosting environment first.'
+  }
 
   const postageRaw = String(formData.get('postage') ?? '').trim().replace(/^£/, '')
   let postage: number | null = null
@@ -28,6 +32,11 @@ export async function saveShopSettings(_prev: SettingsState, formData: FormData)
     const pence = poundsToPence(postageRaw)
     if (pence === null || pence < 0 || pence > 10000) errors.postage = 'Enter an amount in pounds, such as 3.95, or leave it blank.'
     else postage = pence
+  }
+
+  // A card payment is a fixed sum, so postage cannot be left to confirm later.
+  if (mode === 'stripe' && postage === null && !errors.postage) {
+    errors.postage = 'Set UK postage (0 for free) before taking card payments.'
   }
 
   const email = String(formData.get('notifyEmail') ?? '').trim()

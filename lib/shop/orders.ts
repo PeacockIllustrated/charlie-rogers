@@ -45,6 +45,7 @@ export interface Order {
   postage_pence: number | null
   total_pence: number
   payment_provider: string
+  payment_reference: string | null
   created_at: string
   items: OrderItem[]
 }
@@ -123,7 +124,7 @@ export async function placeOrder(input: {
 }
 
 const ORDER_COLUMNS =
-  'id, order_number, status, customer_name, customer_email, customer_phone, shipping_address, notes, subtotal_pence, postage_pence, total_pence, payment_provider, created_at, items:charlie_order_items(product_slug, product_title, product_type, option_code, option_name, quantity, unit_price_pence, line_total_pence)'
+  'id, order_number, status, customer_name, customer_email, customer_phone, shipping_address, notes, subtotal_pence, postage_pence, total_pence, payment_provider, payment_reference, created_at, items:charlie_order_items(product_slug, product_title, product_type, option_code, option_name, quantity, unit_price_pence, line_total_pence)'
 
 // The customer's own view of an order. Both the number and the token must
 // match; a wrong token is indistinguishable from a missing order.
@@ -146,3 +147,60 @@ export async function fetchOrderForCustomer(orderNumber: string, token: string):
 }
 
 export { ORDER_COLUMNS }
+
+// An order that never got as far as payment: the card payment could not be
+// started, or Stripe's checkout page expired unpaid. Cancelling it returns the
+// stock (database trigger). Only a pending order is touched, so a late or
+// repeated call can never cancel one that has been paid.
+export async function cancelUnpaidOrder(orderId: string): Promise<boolean> {
+  const supabase = createSupabaseServiceClient()
+  const { data, error } = await supabase
+    .from('charlie_orders')
+    .update({ status: 'cancelled' })
+    .eq('id', orderId)
+    .eq('status', 'pending')
+    .select('id')
+  if (error) {
+    console.error(`[shop] could not cancel unpaid order ${orderId}:`, error.message)
+    return false
+  }
+  return (data?.length ?? 0) > 0
+}
+
+// Mark a card payment received. Only moves a pending order, and says whether
+// it did, so a webhook delivered twice sends its emails once.
+export async function markOrderPaid(orderId: string, reference: string): Promise<boolean> {
+  const supabase = createSupabaseServiceClient()
+  const { data, error } = await supabase
+    .from('charlie_orders')
+    .update({ status: 'paid', paid_at: new Date().toISOString(), payment_reference: reference })
+    .eq('id', orderId)
+    .eq('status', 'pending')
+    .select('id')
+  if (error) {
+    console.error(`[shop] could not mark order ${orderId} paid:`, error.message)
+    throw new Error(error.message)
+  }
+  return (data?.length ?? 0) > 0
+}
+
+export async function setPaymentReference(orderId: string, reference: string): Promise<void> {
+  const supabase = createSupabaseServiceClient()
+  const { error } = await supabase.from('charlie_orders').update({ payment_reference: reference }).eq('id', orderId)
+  if (error) console.error(`[shop] could not store payment reference for ${orderId}:`, error.message)
+}
+
+// The whole order, for the server only (the Stripe hand-off and webhook).
+export async function fetchOrderById(orderId: string): Promise<(Order & { access_token: string }) | null> {
+  const supabase = createSupabaseServiceClient()
+  const { data, error } = await supabase
+    .from('charlie_orders')
+    .select(`${ORDER_COLUMNS}, access_token`)
+    .eq('id', orderId)
+    .maybeSingle()
+  if (error) {
+    console.error(`[shop] order lookup failed for ${orderId}:`, error.message)
+    return null
+  }
+  return (data as (Order & { access_token: string }) | null) ?? null
+}

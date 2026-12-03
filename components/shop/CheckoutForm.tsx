@@ -12,6 +12,7 @@ import { useBasket } from './BasketProvider'
 import { useQuote } from './useQuote'
 import { Notices } from './BasketView'
 import { OrderTotals } from './OrderSummary'
+import { SourceQuestions } from './SourceQuestions'
 
 function Field({
   name,
@@ -136,6 +137,8 @@ export function CheckoutForm({ paymentNote, submitLabel }: { paymentNote: string
           </div>
           <Field name="postcode" label="Postcode" autoComplete="postal-code" className="sm:w-1/2" state={state} />
         </fieldset>
+
+        <SourceQuestions idPrefix="checkout" values={state.values} reasonLabel="What made you want to buy this?" />
 
         <div>
           <label htmlFor="checkout-notes" className="input-label">

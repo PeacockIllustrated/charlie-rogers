@@ -7,6 +7,7 @@ import { canStoreOrders } from '@/lib/shop/orders'
 import { fetchProductsBySlugs } from '@/lib/shop/products'
 import { notifyShopOfEnquiry } from '@/lib/shop/notify'
 import { getShopSettings } from '@/lib/shop/settings'
+import { recordSource, sourceFromForm } from '@/lib/shop/attribution-store'
 
 export interface EnquiryState {
   sent?: boolean
@@ -17,7 +18,7 @@ export interface EnquiryState {
   values?: Record<string, string>
 }
 
-const FIELDS = ['name', 'email', 'phone', 'message'] as const
+const FIELDS = ['name', 'email', 'phone', 'message', 'heardAbout', 'buyReason'] as const
 
 // Send an enquiry about one product to the admins: saved to
 // charlie_enquiries for /admin/enquiries, and emailed to the address in
@@ -59,11 +60,15 @@ export async function sendEnquiryAction(_prev: EnquiryState, formData: FormData)
     }
   }
 
+  const source = sourceFromForm(formData)
+  await recordSource('charlie_enquiries', saved.id, source)
+
   const settings = await getShopSettings()
   await notifyShopOfEnquiry(
     settings.orderNotifyEmail,
     { productTitle: product.title, productSlug: product.slug, adminUrl: `${SITE_URL}/admin/enquiries` },
     checked.details,
+    source,
   )
 
   return { sent: true }

@@ -4,6 +4,7 @@ import { useActionState } from 'react'
 import { useFormStatus } from 'react-dom'
 import { sendEnquiryAction, type EnquiryState } from '@/app/(public)/shop/enquire'
 import type { EnquiryField } from '@/lib/shop/enquiry-input'
+import { SourceQuestions } from './SourceQuestions'
 
 function Field({
   name,
@@ -125,6 +126,8 @@ export function EnquiryForm({ slug, title, prompt }: { slug: string; title: stri
           </p>
         )}
       </div>
+
+      <SourceQuestions idPrefix="enquiry" values={state.values} reasonLabel="What drew you to this piece?" />
 
       <div className="flex flex-wrap items-center gap-4">
         <Submit />
