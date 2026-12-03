@@ -4,10 +4,11 @@ import { redirect } from 'next/navigation'
 import { quoteBasket, sanitiseBasket, basketFromQuote, type BasketLine, type Quote } from '@/lib/shop/commerce'
 import { validateCheckoutDetails, type CheckoutErrors } from '@/lib/shop/checkout-input'
 import { fetchProductsBySlugs } from '@/lib/shop/products'
-import { canStoreOrders, placeOrder } from '@/lib/shop/orders'
+import { cancelUnpaidOrder, canStoreOrders, placeOrder } from '@/lib/shop/orders'
 import { getPaymentProvider } from '@/lib/shop/payments'
 import { notifyCustomerOfOrder, notifyShopOfOrder } from '@/lib/shop/notify'
 import { getShopSettings } from '@/lib/shop/settings'
+import { recordSource, sourceFromForm } from '@/lib/shop/attribution-store'
 
 // Price whatever the browser holds. Called by the basket and the checkout so
 // what the customer sees always comes from the server, never from storage.
@@ -31,7 +32,7 @@ export interface CheckoutState {
   values?: Record<string, string>
 }
 
-const FIELDS = ['name', 'email', 'phone', 'line1', 'line2', 'town', 'county', 'postcode', 'notes'] as const
+const FIELDS = ['name', 'email', 'phone', 'line1', 'line2', 'town', 'county', 'postcode', 'notes', 'heardAbout', 'buyReason'] as const
 
 export async function placeOrderAction(
   _prev: CheckoutState,
@@ -104,18 +105,32 @@ export async function placeOrderAction(
     }
   }
 
+  // Where they came from, written beside the order. Best effort: see
+  // lib/shop/attribution-store.ts.
+  const source = sourceFromForm(formData)
+  await recordSource('charlie_orders', result.order.id, source)
+
   // Only the manual provider is told about here. A card payment provider
   // notifies from its webhook, once the money has actually arrived.
   // The customer is sent a receipt saying nothing has been taken and that the
   // shop will be in touch to arrange payment.
   if (provider.id === 'manual') {
     await Promise.all([
-      notifyShopOfOrder(settings.orderNotifyEmail, result.order, checked.details, quote),
+      notifyShopOfOrder(settings.orderNotifyEmail, result.order, checked.details, quote, source),
       notifyCustomerOfOrder(settings.orderNotifyEmail, result.order, checked.details, quote),
     ])
   }
 
-  const { redirectTo } = await provider.startPayment(result.order)
+  let redirectTo: string
+  try {
+    ;({ redirectTo } = await provider.startPayment(result.order, { channel: source.channel }))
+  } catch (err) {
+    // The card payment could not be started. The order is saved and its stock
+    // reserved; cancelling it hands the stock back, so a retry starts clean.
+    console.error(`[shop] could not start payment for ${result.order.orderNumber}:`, String(err))
+    await cancelUnpaidOrder(result.order.id)
+    return { values, message: 'The card payment could not be started, so the order was not placed and nothing has been taken. Please try again in a few minutes.' }
+  }
   // Outside any try block: redirect() works by throwing.
   redirect(redirectTo)
 }

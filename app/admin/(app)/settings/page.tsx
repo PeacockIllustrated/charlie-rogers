@@ -4,6 +4,7 @@ import { penceToPounds } from '@/lib/shop/product-input'
 import { SettingsForm } from './SettingsForm'
 import { TestEmailButton } from './TestEmailButton'
 import { emailSetup } from '@/lib/shop/notify'
+import { isStripeConfigured } from '@/lib/shop/stripe'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,6 +32,11 @@ export default async function AdminSettingsPage() {
       ok: emailSetup().ok,
       fix: `Set ${emailSetup().missing.join(' and ')} in Vercel, under Settings, Environment Variables. Until then orders and enquiries are saved here but nobody is emailed.`,
     },
+    {
+      label: 'Card payments can be taken',
+      ok: isStripeConfigured(),
+      fix: 'Set STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET from the gallery\'s own Stripe account. See "Taking card payments" in docs/SHOP.md.',
+    },
   ]
 
   return (
@@ -56,6 +62,7 @@ export default async function AdminSettingsPage() {
               postage: row.uk_postage_pence === null ? '' : penceToPounds(row.uk_postage_pence),
               notifyEmail: row.order_notify_email ?? '',
             }}
+            stripeReady={isStripeConfigured()}
           />
           <p className="mt-6 font-sans text-xs text-ink-mute">
             Last changed{' '}

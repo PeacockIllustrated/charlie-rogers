@@ -4,7 +4,8 @@ import { Eyebrow } from '@/components/Eyebrow'
 import { Button } from '@/components/Button'
 import { ClearBasket } from '@/components/shop/ClearBasket'
 import { OrderTotals } from '@/components/shop/OrderSummary'
-import { fetchOrderForCustomer, ORDER_STATUS_LABELS } from '@/lib/shop/orders'
+import { cancelUnpaidOrder, fetchOrderForCustomer, ORDER_STATUS_LABELS } from '@/lib/shop/orders'
+import { expireCheckoutSession } from '@/lib/shop/stripe'
 import { formatPence } from '@/lib/shop/utils'
 import { displayTitle } from '@/lib/shop/commerce'
 
@@ -23,12 +24,36 @@ export default async function OrderPage({
   searchParams,
 }: {
   params: Promise<{ number: string }>
-  searchParams: Promise<{ t?: string }>
+  searchParams: Promise<{ t?: string; cancelled?: string }>
 }) {
   const { number } = await params
-  const { t } = await searchParams
-  const order = await fetchOrderForCustomer(decodeURIComponent(number), t ?? '')
+  const { t, cancelled } = await searchParams
+  let order = await fetchOrderForCustomer(decodeURIComponent(number), t ?? '')
   if (!order) notFound()
+
+  // Back from Stripe without paying. The number and its secret token matched,
+  // so this is the customer: let the order go now rather than holding its
+  // stock until the Stripe page expires, and keep their basket so they can
+  // try again.
+  const leftStripe = cancelled === '1' && order.payment_provider === 'stripe' && order.status === 'pending'
+  if (leftStripe && order.payment_reference && (await expireCheckoutSession(order.payment_reference))) {
+    await cancelUnpaidOrder(order.id)
+    order = (await fetchOrderForCustomer(order.order_number, t ?? '')) ?? order
+  }
+  if (cancelled === '1' && order.payment_provider === 'stripe' && order.status === 'cancelled') {
+    return (
+      <div className="mx-auto max-w-content px-6 py-12">
+        <Eyebrow>Order {order.order_number}</Eyebrow>
+        <h1 className="mt-4 font-serif text-h1">Payment not completed</h1>
+        <p className="mt-6 max-w-reading font-serif text-lead text-ink-soft">
+          Nothing has been taken and the order has not been placed. Your basket is just as you left it.
+        </p>
+        <div className="mt-10">
+          <Button href="/shop/basket">Back to your basket</Button>
+        </div>
+      </div>
+    )
+  }
 
   const placed = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Europe/London' }).format(
     new Date(order.created_at),

@@ -69,21 +69,51 @@ export function testEmail(): Built {
   }
 }
 
-export function shopOrderEmail(order: EmailOrder, customer: EmailCustomer, adminUrl: string): Built {
+// How the order or enquiry found its way here, for the shop's own emails.
+// Null when nothing was recorded, and then the line is left out.
+export interface EmailSource {
+  said: string | null
+  tracked: string | null
+  reason: string | null
+}
+
+function sourceBlocks(source: EmailSource | null | undefined) {
+  if (!source || (!source.said && !source.tracked && !source.reason)) return []
+  const lines = [
+    source.said ? `They said: ${source.said}` : 'They did not say',
+    source.tracked ? `Their browser came from: ${source.tracked}` : '',
+  ].filter(Boolean)
+  return [
+    { kind: 'details' as const, title: 'How they found us', lines },
+    ...(source.reason ? [{ kind: 'quote' as const, text: source.reason }] : []),
+  ]
+}
+
+export function shopOrderEmail(
+  order: EmailOrder,
+  customer: EmailCustomer,
+  adminUrl: string,
+  opts: { source?: EmailSource | null; paid?: boolean } = {},
+): Built {
   return {
-    subject: `New order ${order.orderNumber}`,
+    subject: opts.paid ? `Paid order ${order.orderNumber}` : `New order ${order.orderNumber}`,
     doc: {
       audience: 'shop',
-      preheader: `${customer.name}, ${pounds(order.totalPence)}. Payment to arrange.`,
+      preheader: opts.paid
+        ? `${customer.name}, ${pounds(order.totalPence)}. Paid by card, ready to post.`
+        : `${customer.name}, ${pounds(order.totalPence)}. Payment to arrange.`,
       eyebrow: `New order, ${order.orderNumber}`,
-      title: `${customer.name.split(' ')[0]} has placed an order`,
+      title: opts.paid ? `${customer.name.split(' ')[0]} has paid for an order` : `${customer.name.split(' ')[0]} has placed an order`,
       blocks: [
         { kind: 'lines', rows: orderRows(order) },
         {
           kind: 'panel',
           title: 'Next step',
-          text: 'No payment has been taken. The customer has been told you will be in touch. Reply to this email to ask for payment, then mark the order paid in the admin.',
+          text: opts.paid
+            ? 'Paid in full by card through Stripe. The money reaches the bank account on the Stripe account in the usual payout. Post the order, then mark it posted in the admin.'
+            : 'No payment has been taken. The customer has been told you will be in touch. Reply to this email to ask for payment, then mark the order paid in the admin.',
         },
+        ...sourceBlocks(opts.source),
         { kind: 'details', title: 'Customer', lines: [customer.name, customer.email, customer.phone ?? ''] },
         { kind: 'details', title: 'Post to', lines: customer.address },
         ...(customer.notes ? [{ kind: 'quote' as const, text: customer.notes }] : []),
@@ -96,6 +126,7 @@ export function shopOrderEmail(order: EmailOrder, customer: EmailCustomer, admin
 export function shopEnquiryEmail(
   enquiry: { productTitle: string; message: string; name: string; email: string; phone: string | null },
   adminUrl: string,
+  source: EmailSource | null = null,
 ): Built {
   return {
     subject: `Enquiry: ${enquiry.productTitle}`,
@@ -107,6 +138,7 @@ export function shopEnquiryEmail(
       blocks: [
         { kind: 'quote', text: enquiry.message },
         { kind: 'details', title: 'From', lines: [enquiry.name, enquiry.email, enquiry.phone ?? ''] },
+        ...sourceBlocks(source),
         { kind: 'panel', text: 'Reply to this email and your answer goes straight to them.' },
         { kind: 'button', label: 'See all enquiries', href: adminUrl },
       ],
@@ -114,13 +146,18 @@ export function shopEnquiryEmail(
   }
 }
 
-export function customerReceiptEmail(order: EmailOrder, customer: EmailCustomer, orderUrl: string): Built {
+export function customerReceiptEmail(
+  order: EmailOrder,
+  customer: EmailCustomer,
+  orderUrl: string,
+  opts: { paid?: boolean } = {},
+): Built {
   const first = customer.name.trim().split(/\s+/)[0] ?? customer.name
   return {
     subject: `Your Charlie Rogers order ${order.orderNumber}`,
     doc: {
       audience: 'customer',
-      preheader: `Thank you for your order. No payment has been taken yet.`,
+      preheader: opts.paid ? 'Thank you for your order. Your payment has been received.' : `Thank you for your order. No payment has been taken yet.`,
       eyebrow: `Order ${order.orderNumber}`,
       title: 'Thank you for your order',
       blocks: [
@@ -130,8 +167,9 @@ export function customerReceiptEmail(order: EmailOrder, customer: EmailCustomer,
         {
           kind: 'panel',
           title: 'What happens next',
-          text:
-            order.postagePence === null
+          text: opts.paid
+            ? 'Your payment has been received. We will post your order and email you when it is on its way.'
+            : order.postagePence === null
               ? 'No payment has been taken. We will email you shortly to arrange payment and confirm the postage. Nothing is sent until payment has been received.'
               : 'No payment has been taken. We will email you shortly to arrange payment. Nothing is sent until payment has been received.',
         },

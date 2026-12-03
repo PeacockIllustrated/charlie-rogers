@@ -15,6 +15,11 @@ const MODES = [
     label: 'Open, payment by arrangement',
     detail: 'Customers can order the book, the cards and the prints. Stock is reserved, no card payment is taken, the customer is emailed a receipt, and you email them to arrange payment.',
   },
+  {
+    value: 'stripe',
+    label: 'Open, pay by card',
+    detail: 'Customers pay by card, Apple Pay or Google Pay on a secure Stripe page. The order is marked paid by itself, both of you are emailed, and the money is paid into the bank account on the Stripe account. UK postage must be set.',
+  },
 ] as const
 
 function Save() {
@@ -28,8 +33,10 @@ function Save() {
 
 export function SettingsForm({
   initial,
+  stripeReady,
 }: {
   initial: { checkoutMode: string; postage: string; notifyEmail: string }
+  stripeReady: boolean
 }) {
   const [state, action] = useActionState(saveShopSettings, {} as SettingsState)
   const e = state.errors ?? {}
@@ -56,6 +63,7 @@ export function SettingsForm({
               name="checkoutMode"
               value={m.value}
               defaultChecked={initial.checkoutMode === m.value}
+              disabled={m.value === 'stripe' && !stripeReady}
               className="mt-1"
             />
             <span>
@@ -64,9 +72,11 @@ export function SettingsForm({
             </span>
           </label>
         ))}
-        <p className="font-sans text-xs text-ink-mute">
-          Card payment through Stripe will appear here once it is built.
-        </p>
+        {!stripeReady && (
+          <p className="font-sans text-xs text-ink-mute">
+            Paying by card can be chosen once the Stripe keys are set in the hosting environment (see below).
+          </p>
+        )}
         {e.checkoutMode && <p className="font-sans text-small text-bensham">{e.checkoutMode}</p>}
       </fieldset>
 

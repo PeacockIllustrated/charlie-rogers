@@ -2,7 +2,9 @@ import type { CheckoutDetails } from './checkout-input'
 import type { EnquiryDetails } from './enquiry-input'
 import { displayTitle, type Quote } from './commerce'
 import { renderEmailHtml, renderEmailText } from './email-layout'
-import { customerReceiptEmail, shopEnquiryEmail, shopOrderEmail, testEmail, type Built, type EmailCustomer, type EmailOrder } from './email-content'
+import { customerReceiptEmail, shopEnquiryEmail, shopOrderEmail, testEmail, type Built, type EmailCustomer, type EmailOrder, type EmailSource } from './email-content'
+import { CHANNEL_LABELS, HEARD_ABOUT_LABELS, type Channel, type HeardAbout } from './attribution'
+import type { Order } from './orders'
 import { confirmationPath, type PlacedOrder } from './payments'
 import { SITE_URL } from '@/lib/site'
 
@@ -140,18 +142,29 @@ function emailCustomer(details: CheckoutDetails): EmailCustomer {
 // notification address at /admin/settings, this does nothing. A failed send is
 // logged and never fails the order, which is already saved by the time this
 // runs. Reply-to is the customer.
+// The "how they found us" lines for the shop's emails.
+export function emailSource(source: { heardAbout: HeardAbout | null; buyReason: string | null; channel: Channel | null } | null): EmailSource | null {
+  if (!source) return null
+  return {
+    said: source.heardAbout ? HEARD_ABOUT_LABELS[source.heardAbout] : null,
+    tracked: source.channel && source.channel !== 'direct' ? CHANNEL_LABELS[source.channel] : null,
+    reason: source.buyReason,
+  }
+}
+
 export async function notifyShopOfOrder(
   to: string | null,
   order: PlacedOrder,
   details: CheckoutDetails,
   quote: Quote,
+  source: { heardAbout: HeardAbout | null; buyReason: string | null; channel: Channel | null } | null = null,
 ): Promise<void> {
   if (skipped(`order ${order.orderNumber}`, to) || !to) return
   await send(
     {
       to,
       replyTo: details.email,
-      email: shopOrderEmail(emailOrder(order, quote), emailCustomer(details), `${SITE_URL}/admin/orders`),
+      email: shopOrderEmail(emailOrder(order, quote), emailCustomer(details), `${SITE_URL}/admin/orders`, { source: emailSource(source) }),
     },
     `order notification for ${order.orderNumber}`,
   )
@@ -165,6 +178,7 @@ export async function notifyShopOfEnquiry(
   to: string | null,
   enquiry: { productTitle: string; productSlug: string; adminUrl: string | null },
   details: EnquiryDetails,
+  source: { heardAbout: HeardAbout | null; buyReason: string | null; channel: Channel | null } | null = null,
 ): Promise<void> {
   if (skipped(`enquiry about ${enquiry.productSlug}`, to) || !to) return
   await send(
@@ -174,6 +188,7 @@ export async function notifyShopOfEnquiry(
       email: shopEnquiryEmail(
         { productTitle: enquiry.productTitle, message: details.message, name: details.name, email: details.email, phone: details.phone ?? null },
         enquiry.adminUrl ?? `${SITE_URL}/admin/enquiries`,
+        emailSource(source),
       ),
     },
     `enquiry notification for ${enquiry.productSlug}`,
@@ -201,4 +216,55 @@ export async function notifyCustomerOfOrder(
     },
     `customer receipt for ${order.orderNumber}`,
   )
+}
+
+// A card payment has arrived (the Stripe webhook). Tell the shop to post it,
+// and send the customer their receipt saying the money is in. Built from the
+// saved order, since the basket that made it is long gone by now.
+export async function notifyPaidOrder(
+  shopEmail: string | null,
+  order: Order & { access_token: string },
+  source: { heardAbout: HeardAbout | null; buyReason: string | null; channel: Channel | null } | null,
+): Promise<void> {
+  const a = order.shipping_address
+  const built: EmailOrder = {
+    orderNumber: order.order_number,
+    lines: order.items.map((i) => ({
+      label: `${i.quantity} x ${displayTitle(i.product_title, i.option_name)}`,
+      pence: i.line_total_pence,
+    })),
+    subtotalPence: order.subtotal_pence,
+    postagePence: order.postage_pence,
+    totalPence: order.total_pence,
+  }
+  const customer: EmailCustomer = {
+    name: order.customer_name,
+    email: order.customer_email,
+    phone: order.customer_phone,
+    address: [a.line1, a.line2, a.town, a.county, a.postcode].filter((l): l is string => Boolean(l)),
+    notes: order.notes,
+  }
+  const orderUrl = `${SITE_URL}${confirmationPath({ orderNumber: order.order_number, accessToken: order.access_token })}`
+  const jobs: Promise<void>[] = []
+  if (!skipped(`paid order ${order.order_number}`, shopEmail) && shopEmail) {
+    jobs.push(
+      send(
+        {
+          to: shopEmail,
+          replyTo: order.customer_email,
+          email: shopOrderEmail(built, customer, `${SITE_URL}/admin/orders`, { source: emailSource(source), paid: true }),
+        },
+        `paid order notification for ${order.order_number}`,
+      ),
+    )
+  }
+  if (!skipped(`customer receipt for ${order.order_number}`, shopEmail)) {
+    jobs.push(
+      send(
+        { to: order.customer_email, replyTo: shopEmail, email: customerReceiptEmail(built, customer, orderUrl, { paid: true }) },
+        `paid customer receipt for ${order.order_number}`,
+      ),
+    )
+  }
+  await Promise.all(jobs)
 }

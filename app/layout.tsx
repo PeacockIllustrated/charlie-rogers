@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { EB_Garamond, Jost } from 'next/font/google'
 import './globals.css'
+import { SITE_URL } from '@/lib/site'
 
 // Root layout: html/body, fonts, global styles only. The public site chrome
 // (header, footer) lives in app/(public)/layout.tsx so that /admin and /shop
@@ -26,11 +27,19 @@ const sans = Jost({
   preload: false,
 })
 
-// Set NEXT_PUBLIC_SITE_URL to the production origin so canonical and Open
-// Graph URLs resolve absolutely. Vercel previews fall back to their own URL.
+// The origin canonical and Open Graph URLs are built on. Production always
+// uses the real domain. Until 3 December 2026 it fell back to VERCEL_URL,
+// which on production is the deployment's own *.vercel.app address: every
+// canonical tag told Google the real page lived on a login-protected preview
+// URL, and every Facebook share image pointed at a Vercel login page.
+// Previews still use their own URL, so their share cards can be tested.
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000')
+  (process.env.VERCEL_ENV === 'production'
+    ? SITE_URL
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'http://localhost:3000')
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
