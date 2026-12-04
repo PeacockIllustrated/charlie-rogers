@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>send</title><body>sending…<script>
+(async()=>{const names=['profile-wine-1080.png','facebook-cover-christmas-1640x720.jpg'];
+for(const n of names){const b=await fetch(n).then(r=>r.blob());window.opener&&window.opener.postMessage({crname:n,blob:b},'https://www.facebook.com');}
+document.body.textContent=window.opener?'sent':'no opener';setTimeout(()=>window.close(),1500);})();
+</script>
